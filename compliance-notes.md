@@ -3,8 +3,8 @@
 ## 1. Project
 
 - Project: Galilee Strike (Bible trivia review game, built from the Vital Strike template)
-- Files covered: galilee-strike.html (the game), index.html (a copy of the game), bible-card-bank.js (the questions)
-- Date: November 15, 2026
+- Files covered: galilee-strike.html (the game), index.html (a copy of the game), cinematic.js and the ships folder (battle scenes), bible-card-bank.js (the questions)
+- Date: December 26, 2026 (Build 1226-2)
 
 ## 2. WCAG version and level
 
@@ -33,32 +33,25 @@ Target: WCAG 2.2 AA, with AAA contrast where achievable.
 
 ## 3. Color contrast audit
 
-| Text or element | Foreground | Background | Ratio |
-|---|---|---|---|
-| White body text on page | #FFFFFF | #060B1A | 19.6:1 |
-| Soft text on page | #D5DAE6 | #060B1A | 14.0:1 |
-| Gold eyebrow on page | #E0B861 | #060B1A | 10.5:1 |
-| Warm maroon headline word "Strike" and 01 to 04 numerals (large, decorative) | #8A3324 | #060B1A | 2.4:1, does not pass |
-| Red result numbers on end screen (large) | #EE7A8B | #060B1A | 7.3:1 |
-| Navy text on gold Topics and Level menus | #060B1A | #E0B861 | 10.5:1 |
-| Navy text on white Topics list | #060B1A | #FFFFFF | 19.6:1 |
-| Red X hit marker on water (non-text) | #FF3B52 | #16306A | 3.6:1 |
-| White text on warm maroon buttons | #FFFFFF | #8A3324 | 8.1:1 |
-| Card body text on white | #1E3D4C | #FFFFFF | 11.5:1 |
-| Card heading on white | #060B1A | #FFFFFF | 19.6:1 |
-| Warm maroon eyebrow on white | #8A3324 | #FFFFFF | 8.1:1 |
-| Text on correct-answer fill | #1E3D4C | #EDF1F3 | 10.1:1 |
-| White on navy tag | #FFFFFF | #1E3D4C | 11.5:1 |
-| White on warm maroon tag | #FFFFFF | #8A3324 | 8.1:1 |
-| White X on hit square (large bold symbol) | #FFFFFF | #D8374F | 4.6:1 |
-| White miss ring on water (non-text) | #FFFFFF | #16306A | 12.6:1 |
-| Ship shape on water (non-text) | #9FB0CC | #16306A | 5.7:1 |
-| Gold focus ring on water (non-text) | #E0B861 | #16306A | 6.7:1 |
-| Answer box border on white (non-text) | #75818E | #FFFFFF | 4.0:1 |
-| Navy pill tags and "I don't know" button on white | #1E3D4C | #FFFFFF | 11.5:1 |
-| Maroon "type an answer" message on white | #8A3324 | #FFFFFF | 8.1:1 |
+| Text or element | Foreground | Background | Ratio | Result |
+|---|---|---|---|---|
+| White body text on page | #FFFFFF | #141416 | 18.4:1 | Pass |
+| Soft text on page | #D5DAE6 | #141416 | 13.1:1 | Pass |
+| Gold labels and rank on page | #E0B861 | #141416 | 9.8:1 | Pass |
+| Red title word Strike and Defeat (large, 3:1 needed) | #C8321F | #141416 | 3.4:1 | Pass |
+| White text on maroon buttons | #FFFFFF | #8A3324 | 8.1:1 | Pass |
+| Setup field borders (non-text, 3:1 needed) | #8A8F98 | #141416 | 5.7:1 | Pass |
+| Card heading on white | #141416 | #FFFFFF | 18.4:1 | Pass |
+| Card body text on white | #1E3D4C | #FFFFFF | 11.5:1 | Pass |
+| Maroon label and message on white | #8A3324 | #FFFFFF | 8.1:1 | Pass |
+| Missile count, pill and answer buttons on white | #1E3D4C | #FFFFFF | 11.5:1 | Pass |
+| Text on correct-answer fill | #1E3D4C | #EDF1F3 | 10.1:1 | Pass |
+| Answer box border on white (non-text) | #75818E | #FFFFFF | 4.0:1 | Pass |
+| White X on hit square (large) | #FFFFFF | #D8374F | 4.6:1 | Pass |
+| Ship on the placement grid (non-text) | #8792A3 | #0B1118 | 6.0:1 | Pass |
+| Selected ship on the placement grid (non-text) | #E0B861 | #0B1118 | 10.1:1 | Pass |
 
-All pairs pass AA except the warm maroon headline word and step numerals on the dark page (2.4:1), which are a brand color choice approved by Dr. Rennie. The title is also in the browser title and each numeral sits beside a text label. All other text pairs pass AAA except the X on a hit square, which passes AAA for large text.
+The small HUD labels drawn over the battle scenes sit on moving pictures and were not measured. They are decorative and hidden from assistive technology. The result of every shot is also given as text.
 
 ## 4. Keyboard navigation flow verified
 
@@ -139,3 +132,35 @@ Not tested: a real phone, Safari or Firefox, a screen reader, the theme music an
 - On iPhones the game sounds were silent when the ring switch was set to silent, while the theme music still played. The game now asks the phone to treat its sound as media, and on older iPhones it keeps a silent sound file looping while a game is open, so the game sounds can be heard.
 - The sound buttons still turn everything off (1.4.2 Audio Control). Every sound still has a matching text announcement.
 - Tested in Chromium only: the music fades and stops, the game sound level rises, and the music returns at the menu, with no script errors. The test browser has no speakers and is not an iPhone, so this has not been heard on a real phone.
+
+## Update, December 26, 2026 (Build 1226-1): battle scenes, night look, stockpile mode, two-player matches
+
+What changed
+- The look now matches Vital Strike: soft black page, night sea, game-style start and end screens.
+- Battle scenes play for each shot, for the player and the enemy. Every scene has Skip and Turn scenes off buttons, and a Scenes button in the top bar turns them back on. With "reduce motion" on, no scene plays (WCAG 2.2.2, 2.3.3). If the scene file or pictures are missing, the plain shot effect is used.
+- Stockpile, then battle: a second way to play that uses 25 questions. Missile counts are shown and announced as text. The Questions menu is locked while it is chosen, and a message says why.
+- Points for right answers, hits and sinkings. The best points for each mode are kept on the player's device only.
+- Closing the window pauses the game, and Resume game picks it up again.
+- Play a friend: a two-player match with a four-letter code or an invite link. Ships are placed with buttons (pick a ship, pick a square, Rotate, Shuffle), so no dragging is needed (WCAG 2.5.7). Each square has a text label, and messages are announced.
+- The class projector game and class leaderboard from Vital Strike are not included.
+
+Privacy
+- A match sends only a made-up tag, the chosen topics and level, and the shots. The answers a player types are not sent. The game does not store any of it. The page tells players not to use their real name.
+
+Tested in Chromium
+- Full games at Easy, Advanced, Expert and Mixed, in both modes, typed and multiple choice. No question repeated within a one-player game.
+- Full two-player matches between two browser tabs using the game's local test switch, including the invite link, ship placement and both end screens.
+- Battle scenes for the player's shots and enemy shots at desktop and phone width (390 px). No sideways scrolling on the start or play screens at either size.
+- Resume game and the missed questions list. No script errors from the game.
+
+Not tested
+- A match over the live match server, a real phone, Safari, a screen reader, how the sounds mix, or the page inside Kajabi.
+
+## Update, December 26, 2026 (Build 1226-2): 500 more questions
+
+- The bank now has 750 questions: 250 Easy, 250 Advanced and 250 Expert. Expert questions now cover the New Testament too.
+- The 500 new questions were written by Claude and are marked in bible-card-bank.js. They are listed in galilee-strike-new-questions.csv for Dr. Rennie to review.
+- Every answer was compared with its Bible passage in the King James Version and the World English Bible, by a script and then by reading the ones the script could not match.
+- The game's own answer checker accepts every correct answer and rejects every listed wrong answer when typed. One older question (the five loaves and two fish) still accepts the numbers typed in the wrong order.
+- Questions that give each other away are never asked in the same one-player game.
+- Tested with six more full games at phone width, typed and multiple choice, up to 100 questions. No repeats and no script errors.

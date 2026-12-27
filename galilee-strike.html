@@ -17,9 +17,9 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#060B1A; --deep:#0B1330; --sea:#10214A; --sea2:#16306A;
+  --ink:#141416; --deep:#1C1C1F; --sea:#0B1118; --sea2:#16212C;
   --line:rgba(255,255,255,.16); --white:#FFFFFF; --soft:#D5DAE6;
-  --gold:#E0B861; --red:#EE7A8B; --hit:#D8374F; --maroon:#8A3324;
+  --gold:#E0B861; --red:#D2604E; --hit:#D8374F; --maroon:#8A3324;
   --navy:#1E3D4C; --navy-tint:#EDF1F3; --hull:#9FB0CC; --hull-dark:#4B5873;
   --display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -56,19 +56,46 @@ h1 span{color:#8A3324}
 .num{display:block;font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:#8A3324;margin-bottom:10px}
 .steps strong{display:block;font-family:var(--display);font-size:1.05rem;margin-bottom:4px}
 .steps p{margin:0;color:var(--soft);font-size:.98rem}
-.helpicon{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(6,11,26,.7);color:var(--gold);font-family:var(--display);font-weight:800;font-size:1.15rem;cursor:pointer;flex:none;transition:transform 160ms ease,background 160ms ease}
+.helpicon{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold);background:rgba(20,20,22,.7);color:var(--gold);font-family:var(--display);font-weight:800;font-size:1.15rem;cursor:pointer;flex:none;transition:transform 160ms ease,background 160ms ease}
 .helpicon:hover{transform:translateY(-2px);background:var(--gold);color:var(--ink)}
 .hero .helpicon{position:absolute;top:14px;right:14px;z-index:2}
 .hero #soundBtn2{right:64px}
 .helpicon.off{color:var(--soft);border-color:var(--soft);text-decoration:line-through;text-decoration-thickness:2px}
 .popbar .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #help{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;width:min(520px,calc(100vw - 32px));padding:26px 28px 28px}
+#mp{width:min(540px,calc(100vw - 24px));padding:24px 24px 22px}
+#mp h2{font-size:1.5rem;font-weight:800;margin:0 0 10px}
+#mp p{margin:0 0 12px}
+#mp .mpnote{color:var(--soft)}
+#mp .mphint{font-size:.85rem;color:var(--soft);margin:6px 0 14px}
+#mp .mpor{margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-weight:700}
+#mp input{box-sizing:border-box;width:100%;height:50px;padding:0 14px;font:700 1.05rem var(--body);color:var(--white);background:rgba(255,255,255,.06);border:1px solid #8A8F98;border-radius:8px}
+#mp input:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+#mp #mpCode{flex:1 1 120px;width:auto;letter-spacing:.3em;text-transform:uppercase}
+#mp .mprow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 6px}
+#mp .mprow.end{justify-content:flex-end;margin-top:14px}
+#mp .btn{border-radius:8px}
+#mp .btn.dark{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px #8A8F98;padding:15px 22px}
+#mp .mpcode{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,12vw,4rem);letter-spacing:.3em;color:var(--gold);margin:0 0 10px}
+#mp .mpmsg{min-height:1.5em;margin:12px 0 0;color:var(--gold);font-weight:700}
+#mp .mpships{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#mp .mpships button{font:700 .9rem var(--body);color:var(--white);background:rgba(255,255,255,.06);border:1px solid #8A8F98;border-radius:8px;min-height:44px;padding:0 12px;cursor:pointer}
+#mp .mpships button[aria-pressed=true]{border-color:var(--gold);background:rgba(224,184,97,.18)}
+#mp .mpgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-width:350px;margin:0 0 14px}
+#mp .mpcell{aspect-ratio:1;min-width:0;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:4px;background:#0B1118;cursor:pointer}
+#mp .mpcell.ship{background:#8792A3;border-color:#C9D1DC}
+#mp .mpcell.sel{background:var(--gold);border-color:#fff}
+#mp .mpcell:focus-visible,#mp .mpships button:focus-visible{outline:3px solid var(--white);outline-offset:2px}
 #help h2{display:block;font-size:1.5rem;font-weight:800;margin:0 0 10px}
 #help .steps{display:block;list-style:none;border:0;padding:0;margin:0 0 24px}
 #help .steps li{display:block;border:0;padding:9px 0;font-size:1.15rem;color:var(--white)}
 #help .steps strong{display:inline;font-family:var(--display);font-weight:800;color:#D2604E;margin:0}
-.intro{position:fixed;inset:0;z-index:100;background:#060B1A;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease}
+.intro{position:fixed;inset:0;z-index:100;background:#141416;display:grid;place-items:center;overflow:hidden;transition:opacity .8s ease}
 .intro.bye{opacity:0;pointer-events:none}
+/* Inside an embed the page can be much taller than the screen, so the opening keeps to the top part where it can be seen. */
+.framed .intro{position:absolute;inset:0 0 auto 0;height:min(150vw,760px)}
+/* While the opening plays inside an embed, the page behind it is hidden and cut to the same height, so nothing shows underneath. */
+.framed body:has(#intro:not([hidden]):not(.bye)) .wrap{visibility:hidden;height:min(150vw,760px);overflow:hidden;box-sizing:border-box}
 .introstage{position:absolute;inset:0;display:grid;place-items:center}
 .intro:focus{outline:none}
 .introcta{position:absolute;left:0;right:0;bottom:9%;z-index:3;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.8s ease}
@@ -84,7 +111,7 @@ h1 span{color:#8A3324}
 .ifinal{position:absolute;inset:0;opacity:0;transition:opacity 1.3s ease}
 .ifinal.on{opacity:1}
 .ifinal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;animation:slowzoom 7s ease-out both}
-.ifinal::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,11,26,.98) 0%,rgba(6,11,26,.8) 30%,rgba(6,11,26,.1) 70%)}
+.ifinal::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,20,22,.98) 0%,rgba(20,20,22,.8) 30%,rgba(20,20,22,.1) 70%)}
 .ititle{position:absolute;left:0;right:0;bottom:26%;z-index:1;text-align:center;padding:0 16px;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease .4s,transform 1.6s cubic-bezier(.2,.7,.1,1) .4s}
 .ifinal.on .ititle{opacity:1;transform:none}
 .ititle b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(3rem,11vw,8rem);line-height:1.02;letter-spacing:-.02em}
@@ -120,6 +147,8 @@ h1 span{color:#8A3324}
 .ddmenu input:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
 .pickrow + .note{margin:12px 0 22px;min-height:1.5em}
 .startrow{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:10px}
+.rankline{margin:18px 0 0;text-align:center;font-size:.95rem;color:var(--white)}
+.rankline b{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;margin-right:8px}
 .soon{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 fieldset{border:0;margin:0 0 28px;padding:0}
 legend{font-family:var(--display);font-weight:700;font-size:1.25rem;margin-bottom:12px;padding:0}
@@ -141,21 +170,26 @@ legend{font-family:var(--display);font-weight:700;font-size:1.25rem;margin-botto
 
 .hero{position:relative;border-radius:18px;overflow:hidden;min-height:clamp(240px,32vw,390px);display:flex;align-items:flex-end;margin-bottom:24px;border:1px solid var(--line)}
 .heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,11,26,.97) 0%,rgba(6,11,26,.82) 32%,rgba(6,11,26,.18) 60%,rgba(6,11,26,0) 100%),linear-gradient(0deg,rgba(6,11,26,.9) 0%,rgba(6,11,26,0) 45%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,22,.97) 0%,rgba(20,20,22,.82) 32%,rgba(20,20,22,.18) 60%,rgba(20,20,22,0) 100%),linear-gradient(0deg,rgba(20,20,22,.9) 0%,rgba(20,20,22,0) 45%)}
 .herotext{position:relative;z-index:1;padding:26px 28px}
-@media (max-width:640px){.hero::after{background:linear-gradient(0deg,rgba(6,11,26,.98) 0%,rgba(6,11,26,.88) 42%,rgba(6,11,26,.1) 100%)}.herotext{padding:20px}}
+@media (max-width:640px){.hero::after{background:linear-gradient(0deg,rgba(20,20,22,.98) 0%,rgba(20,20,22,.88) 42%,rgba(20,20,22,.1) 100%)}.herotext{padding:20px}}
 dialog{position:absolute;top:0;border:1px solid var(--line);padding:0;margin:12px auto;background:var(--ink);color:var(--white);width:min(1340px,calc(100vw - 24px));max-width:none;max-height:none;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
-dialog::backdrop{background:rgba(2,4,10,.82)}
+dialog::backdrop{background:rgba(8,8,9,.82)}
+/* The game window must not be a scroll area of its own. Browsers give dialogs overflow:auto, and on a phone a finger
+   that starts on such a box tries to scroll the box, finds nothing to scroll, and springs back. The page does the scrolling. */
+#pop{overflow:visible;overscroll-behavior:auto;touch-action:pan-y pinch-zoom}
+#pop .popbar{border-radius:17px 17px 0 0}
+.lookhere{outline:3px solid #E0B861;outline-offset:3px}
 .popbar{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line)}
 .poptitle{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0}
-.poptitle span{color:#8A3324}
-.popbar .hud{margin:0;flex:1 1 320px;max-width:520px}
+.poptitle span{color:#C8321F}
+.popbar .hud{margin:0;flex:1 1 400px;max-width:640px}
 .popbar .hud div{padding:6px 14px}
 .popbar .hud dd{font-size:1.05rem}
 #play{padding:18px 20px 22px}
-#end{padding:26px 24px 30px}
+
 /* play screen */
-.hud{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;margin-bottom:20px;overflow:hidden}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;margin-bottom:20px;overflow:hidden}
 .hud div{padding:12px 18px;border-right:1px solid var(--line)}
 .hud div:last-child{border-right:0}
 .hud dt{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
@@ -171,7 +205,7 @@ h2 small{font-family:var(--body);font-weight:500;font-size:.9rem;color:var(--sof
 .cols{grid-column:2;display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
 .rows{grid-row:2;display:grid;grid-template-rows:repeat(7,1fr);align-items:center}
 .cols span,.rows span{font-size:12px;font-weight:700;color:var(--soft);letter-spacing:.08em}
-.sea{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(7,1fr);position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1;background:linear-gradient(160deg,var(--sea2),var(--sea) 55%,#0B1840);border:1px solid var(--line)}
+.sea{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(7,1fr);position:relative;overflow:hidden;border-radius:12px;aspect-ratio:1;background:linear-gradient(160deg,var(--sea2),var(--sea) 55%,#06090D);border:1px solid var(--line)}
 .sea::before{content:"";position:absolute;inset:-14px 0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Cpath d='M0 22 Q30 8 60 22 T120 22' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='2'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='64' viewBox='0 0 190 64'%3E%3Cpath d='M0 32 Q47.5 12 95 32 T190 32' fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='3'/%3E%3C/svg%3E");background-size:120px 44px,190px 64px;animation:waves 10s linear infinite,bob 4.5s ease-in-out infinite alternate;pointer-events:none}
 .sea.targeting::after{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,rgba(224,184,97,0) 0deg 290deg,rgba(224,184,97,.28) 360deg);animation:sweep 3.4s linear infinite;pointer-events:none}
 @keyframes waves{to{background-position:120px 0,-190px 0}}
@@ -197,22 +231,42 @@ button.cell:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-in
 .fleet .board{max-width:220px}
 .toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);background:var(--white);color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.15rem;padding:12px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:6;white-space:nowrap;pointer-events:none}
 
-.stage{grid-area:stage;position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#0a1830;box-shadow:0 22px 46px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.45)}
+.stage{grid-area:stage;position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#0a1118;box-shadow:0 22px 46px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.45)}
 .stage canvas{display:block;width:100%;height:100%;touch-action:manipulation}
-.stagehint{position:absolute;left:12px;top:10px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(6,11,26,.78);color:var(--white);font-size:.9rem;font-weight:700;pointer-events:none}
+.stagehint{position:absolute;left:12px;top:10px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(20,20,22,.78);color:var(--white);font-size:.9rem;font-weight:700;pointer-events:none}
 .stage.targeting .stagehint{background:var(--gold);color:var(--ink)}
 .field.g3{grid-template-columns:minmax(0,2.1fr) minmax(320px,1fr);grid-template-areas:"stage panel"}
 .field.g3 .enemy,.field.g3 .fleet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media (max-width:860px){.field.g3{grid-template-columns:minmax(0,1fr);grid-template-areas:"panel" "stage"}.stage{aspect-ratio:3/5.3}}
+.card,.stage{scroll-margin:14px}
+/* Small screens show one thing at a time: the question card, or the battlefield after "Go to the grid".
+   The hidden battlefield keeps its size so the 3D view never has to rebuild. */
+@media (max-width:860px){
+  .field.g3{grid-template-columns:minmax(0,1fr);grid-template-areas:"view";position:relative}
+  .field.g3 #panel,.field.g3 .stage{grid-area:view}
+  .stage{aspect-ratio:3/5.3}
+  .field.g3:not(.atgrid) .stage{position:absolute;left:0;top:0;width:100%;visibility:hidden;pointer-events:none}
+  .field.g3.atgrid #panel{display:none}
+}
+@media (max-width:560px){
+  .popbar{padding:8px 12px;gap:8px}
+  .poptitle{display:none}
+  .popbar .hud{flex:1 1 100%;max-width:none}
+  .popbar .hud div{padding:4px 10px}
+  .popbar .hud dd{font-size:.95rem}
+  .popbar .tools{width:100%;justify-content:space-between}
+  .popbar .tools .btn{padding:8px 14px;font-size:.72rem}
+  #play{padding:12px 12px 16px}
+  .card{padding:18px}
+}
 /* panel card */
 .card{background:var(--white);color:var(--navy);border-radius:16px;padding:24px;box-shadow:0 14px 34px rgba(0,0,0,.45);animation:rise 320ms ease both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .card .eyebrow{color:var(--maroon);margin-bottom:10px}
-.card h3{font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1.25;margin:0 0 16px;color:var(--ink)}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.25;margin:0 0 12px;color:var(--ink)}
 .card p{margin:0 0 14px}
 #qText:focus,#fbHead:focus,#endH:focus{outline:none}
-.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.opt{width:100%;text-align:left;font:inherit;font-weight:500;color:var(--ink);background:var(--white);border:1px solid #75818E;border-radius:12px;padding:13px 16px;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:transform 200ms ease,box-shadow 200ms ease}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.opt{width:100%;text-align:left;font:inherit;font-weight:500;color:var(--ink);background:var(--white);border:1px solid #75818E;border-radius:12px;padding:9px 14px;font-size:.95rem;line-height:1.35;cursor:pointer;display:flex;gap:10px;align-items:flex-start;transition:transform 200ms ease,box-shadow 200ms ease}
 .opt:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(0,0,0,.14);border-color:var(--navy)}
 .opt .key{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid var(--navy);display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--navy)}
 .res{border:1px solid #C9D1D8;border-radius:12px;padding:12px 16px}
@@ -229,7 +283,7 @@ button.cell:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-in
 .endgrid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:22px 0 26px}
 .endgrid div{padding:18px 20px;border-right:1px solid var(--line)}
 .endgrid div:last-child{border-right:0}
-.endgrid b{display:block;font-family:var(--display);font-weight:800;font-size:2.2rem;white-space:nowrap;color:var(--red);line-height:1.1}
+.endgrid b{display:block;font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--red);line-height:1.1}
 .endgrid span{color:var(--soft)}
 .review{display:grid;gap:14px;margin:0 0 28px;padding:0;list-style:none}
 .review li{background:var(--white);color:var(--navy);border-radius:14px;padding:18px 20px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
@@ -267,32 +321,133 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
   *,*::before,*::after{animation:none!important;transition:none!important}
   .btn:hover,.opt:hover,.set:hover label{transform:none}
 }
+/* score */
+/* end screen: an after-action report, styled like a game screen */
+.debrief{position:relative;padding:0;overflow:hidden;border-radius:0 0 17px 17px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(224,184,97,.10),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 44px),var(--ink)}
+.deb-radar{position:absolute;left:50%;top:-160px;width:760px;height:760px;margin-left:-380px;border-radius:50%;pointer-events:none;opacity:.5;
+  background:conic-gradient(from 0deg,rgba(224,184,97,.22),transparent 22%),radial-gradient(circle,transparent 0 24%,rgba(255,255,255,.05) 24% 24.4%,transparent 24.4% 49%,rgba(255,255,255,.05) 49% 49.4%,transparent 49.4% 74%,rgba(255,255,255,.05) 74% 74.4%,transparent 74.4%);
+  animation:sweep 7s linear infinite}
+.deb-in{position:relative;text-align:center;padding:34px 24px 26px;max-width:860px;margin:0 auto}
+.debrief .eyebrow{letter-spacing:.34em;margin:0 0 6px}
+.verdict{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(3rem,13vw,7.5rem);line-height:1;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
+  text-shadow:0 0 28px rgba(224,184,97,.55),0 4px 0 rgba(0,0,0,.6);animation:stamp 620ms cubic-bezier(.2,.9,.25,1.15) both}
+.debrief.lost .verdict{color:#C8321F;text-shadow:0 0 28px rgba(200,50,31,.6),0 4px 0 rgba(0,0,0,.6)}
+.debrief.draw .verdict{color:var(--white);text-shadow:0 0 28px rgba(255,255,255,.4),0 4px 0 rgba(0,0,0,.6)}
+.debrief h2{display:block;margin:14px 0 6px;font-size:clamp(1.15rem,3.4vw,1.6rem);font-weight:700}
+.debrief .lead{margin:0 auto 4px;font-size:1rem;max-width:40rem}
+.scoreline{margin:22px 0 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.scoreline span{font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.scoreline b{font-family:var(--display);font-weight:800;font-size:clamp(3rem,11vw,5.2rem);line-height:1;color:var(--white);font-variant-numeric:tabular-nums;text-shadow:0 0 22px rgba(224,184,97,.45)}
+.scoreline small{font-size:.95rem;color:var(--soft);margin-top:6px}
+.debrief .endgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:0;border-radius:0;overflow:visible;margin:24px 0 18px}
+.debrief .endgrid div{padding:14px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.05);animation:rise 420ms ease both}
+.debrief .endgrid div:nth-child(2){animation-delay:90ms}.debrief .endgrid div:nth-child(3){animation-delay:180ms}.debrief .endgrid div:nth-child(4){animation-delay:270ms}
+.debrief .endgrid dd{margin:0;font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1.1;color:var(--white);font-variant-numeric:tabular-nums}
+.debrief .endgrid dt{margin-top:4px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.debrief .rankline{text-align:center;margin:0 0 20px}
+.deb-actions{justify-content:center;gap:14px}
+.debrief .btn{border-radius:8px}
+.debrief .btn.ghost{padding:14px 24px;font-size:13px}
+.deb-points{margin:18px auto 0;font-size:.85rem;color:var(--soft);max-width:38rem}
+.deb-review{position:relative;padding:6px 24px 28px;max-width:860px;margin:0 auto}
+.deb-review h3{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:14px 0 12px;text-align:center}
+.deb-review .review{margin:0}
+@keyframes stamp{from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:none}}
+@media (max-width:560px){ .debrief .endgrid{grid-template-columns:repeat(2,1fr)} .deb-in{padding:26px 14px 20px} .deb-review{padding:6px 14px 22px} .deb-actions .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion:reduce){ .deb-radar,.verdict,.debrief .endgrid div{animation:none} }
+@media (max-width:560px){
+  .popbar .hud div{padding:4px 8px}
+  .popbar .hud dt{font-size:9px;letter-spacing:.08em}
+  .popbar .hud dd{font-size:.9rem}
+  #panel .card{padding:14px}
+  #panel .card .eyebrow{margin-bottom:6px;font-size:11px}
+  #panel .card h3{font-size:.98rem;line-height:1.25;margin:0 0 9px}
+  #panel .opts{gap:6px}
+  #panel .opt{font-size:.86rem;line-height:1.3;padding:7px 10px;gap:8px;border-radius:10px}
+  #panel .opt .key{width:1.4rem;height:1.4rem;font-size:.75rem}
+  #panel .stockline{gap:5px;margin:0 0 8px}
+  #panel .stockline li{font-size:10px;padding:2px 6px;letter-spacing:.04em}
+}
+/* stockpile mode */
+.stockline{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.stockline li{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--navy);color:var(--navy);border-radius:6px;padding:4px 10px}
+.arms{display:flex;flex-wrap:wrap;gap:8px;margin:0;scroll-margin-top:12px}
+.armbtn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);background:var(--white);border:1px solid var(--navy);border-radius:6px;padding:10px 14px;cursor:pointer}
+.armbtn[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+/* ---------- start screen: a game menu, not a web form ---------- */
+.wrap{max-width:1180px;padding-top:18px}
+.hero{min-height:clamp(300px,42vw,500px);border-radius:8px;margin-bottom:0;align-items:center}
+.heroimg{filter:saturate(.55) contrast(1.15) brightness(.7)}
+.hero::after{background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),
+  radial-gradient(ellipse at 70% 40%,rgba(20,20,22,0) 0%,rgba(20,20,22,.55) 70%),
+  linear-gradient(90deg,rgba(20,20,22,.96) 0%,rgba(20,20,22,.7) 36%,rgba(20,20,22,.1) 70%),
+  linear-gradient(0deg,rgba(20,20,22,1) 0%,rgba(20,20,22,0) 55%)}
+.herotext{padding:26px 34px 90px}
+.hero .eyebrow{letter-spacing:.34em}
+h1{font-size:clamp(3rem,9.5vw,6.4rem);text-transform:uppercase;letter-spacing:.02em;line-height:.95;text-shadow:0 0 34px rgba(224,184,97,.25),0 4px 0 rgba(0,0,0,.55)}
+h1 span{display:block;color:#C8321F;text-shadow:0 0 30px rgba(200,50,31,.5),0 4px 0 rgba(0,0,0,.55)}
+.setup{position:relative;margin:-70px 14px 0;padding:20px 22px 24px;border:1px solid var(--line);border-radius:8px;
+  background:linear-gradient(rgba(18,18,20,.94),rgba(18,18,20,.94)),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 44px);
+  box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.setuphead{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.setuphead::after{content:"";flex:1;height:1px;background:var(--line)}
+.setupgrid{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:16px 18px;align-items:start}
+.setup .subjrow{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;margin:0}
+.setup .subjrow .flabel{grid-column:1 / -1}
+.setup .pickrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px;margin:0}
+.flabel{display:block;margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.flabel b{color:var(--gold);margin-right:6px;font-family:var(--display)}
+.setup .chip span{display:flex;width:100%;gap:9px;padding:12px 12px;border:1px solid #8A8F98;border-radius:8px;background:rgba(255,255,255,.06);font-size:1rem}
+.setup .chip span::before{width:18px;height:18px;border-radius:4px}
+.setup .chip input:checked + span{border-color:var(--gold);background:rgba(224,184,97,.16)}
+.setup .ddbtn{color:var(--white);border:1px solid #8A8F98;border-radius:8px;padding:12px 44px 12px 14px;font-size:1rem;
+  background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%23E0B861' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px no-repeat}
+.setup .ddbtn:hover{border-color:var(--gold)}
+/* every control in the setup row is the same height and sits on the same line */
+.setup .chip{display:block}
+.setup .chip span,.setup .ddbtn{box-sizing:border-box;height:50px;padding-top:0;padding-bottom:0;line-height:1.2;align-items:center;margin:0}
+.setup .flabel{line-height:1.3;min-height:1.3em}
+.setup select.ddbtn option{color:#141416;background:#fff}
+.setup .pickrow + .note,.setup .note{margin:12px 0 0;min-height:1.5em;text-align:center}
+.setup .startrow{margin-top:8px;gap:14px}
+.setup .startrow .btn[type=submit]{min-width:min(340px,100%);border-radius:8px;padding:18px 34px;font-size:15px;letter-spacing:.24em}
+.setup .startrow .btn.ghost{border-radius:8px}
+.setup .soon{border-radius:6px;border-color:var(--line);color:var(--soft);letter-spacing:.2em}
+.setup .rankline{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.hero .helpicon{border-radius:8px}
+@media (max-width:900px){ .setupgrid{grid-template-columns:1fr} .setup .pickrow{grid-template-columns:1fr 1fr} .setup .pickrow .pick:first-child{grid-column:1 / -1} }
+@media (max-width:560px){ .setup{margin:-56px 0 0;padding:16px 14px 20px} .setup .pickrow{grid-template-columns:1fr} .herotext{padding:20px 18px 76px} }
 /* typed answers, question count and missed-question list (Galilee Strike) */
-.pick.sm{flex:1 1 170px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .pills:empty{display:none}
-.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:3px 11px;border:1px solid var(--navy);color:var(--navy)}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:6px;padding:3px 11px;border:1px solid var(--navy);color:var(--navy)}
 .ansform label{display:block;font-weight:700;color:var(--ink);margin:0 0 6px}
 .ansin{display:block;width:100%;font:inherit;font-size:1.1rem;color:var(--ink);background:var(--white);border:1px solid #75818E;border-radius:12px;padding:13px 16px}
 .ansmsg{min-height:1.5em;margin:8px 0 6px!important;color:var(--maroon);font-weight:700}
 .ansrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .ansrow .btn{margin:0}
-.plainbtn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--white);border:1px solid var(--navy);border-radius:999px;padding:11px 18px;cursor:pointer}
+.plainbtn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--white);border:1px solid var(--navy);border-radius:6px;padding:11px 18px;cursor:pointer}
 .plainbtn:hover{background:var(--navy-tint)}
 .review p + p{margin-top:4px}
 .review .pill{margin-top:8px}
 #missed{position:fixed;top:16px;left:50%;transform:translateX(-50%);margin:0;width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:26px 28px 28px}
 #missed h2{display:block;font-size:1.5rem;font-weight:800;margin:0 0 6px}
 #missed .note{margin:0 0 18px}
-#missedBtn{margin-top:-4px}
-.rank{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;color:var(--gold);margin:0 0 8px}
-.ranknote{color:var(--soft);margin:0;max-width:44rem}
-#rankEyebrow{margin-top:26px}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.modebtn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--white);border:1px solid var(--navy);border-radius:999px;padding:9px 16px;cursor:pointer}
+.modebtn{font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);background:var(--white);border:1px solid var(--navy);border-radius:6px;padding:9px 16px;cursor:pointer}
 .modebtn[aria-pressed="true"]{background:var(--navy);color:var(--white)}
-.nudge{outline-offset:4px;animation:nudge 1400ms ease}
-@keyframes nudge{0%,100%{outline:5px solid rgba(224,184,97,0)}20%,75%{outline:5px solid #E0B861}}
+#panel .modes{margin:0 0 10px}
+#pop .btn{border-radius:8px}
+.debrief .rank{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;color:var(--gold);margin:0 0 6px}
+.debrief .ranknote{color:var(--soft);margin:0 auto 20px;max-width:40rem}
+.setup .pickrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.setup .ddbtn:disabled{opacity:1;color:var(--soft);cursor:default}
+.setup .startrow{flex-wrap:wrap}
+@media (max-width:560px){ .setup .pickrow{grid-template-columns:1fr} #panel .ansin{font-size:16px;padding:11px 12px} #panel .modebtn,#panel .plainbtn{min-height:40px;padding:7px 12px;font-size:11px} }
 </style>
 </head>
 <body>
@@ -312,40 +467,53 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
     <!-- START -->
     <section id="start" aria-labelledby="startH">
       <h2 id="startH" class="sr-only">Choose your game</h2>
-      <form id="startForm">
+      <form id="startForm" class="setup">
+        <p class="setuphead"><span>Mission setup</span></p>
+        <div class="setupgrid">
         <div class="subjrow" role="group" aria-label="Part of the Bible">
+          <span class="flabel" aria-hidden="true"><b>01</b> Part of the Bible</span>
           <label class="chip"><input type="checkbox" id="sb_ot" value="ot"><span>Old Testament</span></label>
           <label class="chip"><input type="checkbox" id="sb_nt" value="nt"><span>New Testament</span></label>
         </div>
         <div class="pickrow">
           <div class="pick" id="topicDD">
+            <span class="flabel" aria-hidden="true"><b>02</b> Topic</span>
             <button type="button" class="ddbtn" id="topicBtn" aria-haspopup="true" aria-expanded="false" aria-controls="topicMenu">Topic</button>
             <div class="ddmenu" id="topicMenu" role="group" aria-label="Topics" tabindex="-1" hidden></div>
           </div>
-          <div class="pick sm">
-            <label class="sr-only" for="levelSel">Level</label>
+          <div class="pick">
+            <label class="flabel" for="levelSel"><b>03</b> Level</label>
             <select class="ddbtn" id="levelSel" name="level">
-              <option value="" selected disabled hidden>Level</option>
+              <option value="" selected disabled hidden>Choose a level</option>
               <option value="easy">Easy</option>
               <option value="advanced">Advanced</option>
               <option value="expert">Expert</option>
               <option value="mixed">Mixed challenge</option>
             </select>
           </div>
-          <div class="pick sm">
-            <label class="sr-only" for="countSel">Number of questions</label>
+          <div class="pick">
+            <label class="flabel" for="countSel"><b>04</b> Questions</label>
             <select class="ddbtn" id="countSel" name="count">
-              <option value="" selected disabled hidden>Questions</option>
+              <option value="" selected disabled hidden>Choose how many</option>
               <option value="25">25 questions</option>
               <option value="50">50 questions</option>
               <option value="100">100 questions</option>
             </select>
           </div>
+          <div class="pick">
+            <label class="flabel" for="modeSel"><b>05</b> How to play</label>
+            <select class="ddbtn" id="modeSel" name="mode">
+              <option value="classic" selected>Fire as you go</option>
+              <option value="stock">Stockpile, then battle</option>
+            </select>
+          </div>
+        </div>
         </div>
         <p class="note" id="pickNote" aria-live="polite"></p>
         <div class="startrow">
+          <button class="btn ghost" type="button" id="resumeBtn" hidden>Resume game</button>
           <button class="btn" type="submit">Start game</button>
-          <span class="soon">Multiplayer coming soon</span>
+          <button class="btn ghost" type="button" id="mpBtn">Play a friend</button>
           <button class="btn ghost" id="missedBtn" type="button" hidden>Missed questions</button>
         </div>
       </form>
@@ -353,10 +521,38 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   </main>
 
-  <footer>Created by Dr. Sharilyn Rennie<span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
+  <footer>Created by Dr. Sharilyn Rennie <span id="build" style="opacity:.55;font-size:.75em">Build 1226-2</span><span id="musicCredit" hidden style="display:block;margin-top:4px"></span></footer>
 </div>
 
 
+<dialog id="mp" aria-labelledby="mpT">
+  <h2 id="mpT">Play a friend</h2>
+  <div id="mpLobby">
+    <p class="mpnote">Two players, or two teams, each on their own device. A right answer earns a shot at the other fleet.</p>
+    <label class="flabel" for="mpTag">Your tag or team name (optional)</label>
+    <input id="mpTag" type="text" maxlength="16" autocomplete="off" aria-describedby="mpTagHint">
+    <p class="mphint" id="mpTagHint">Up to 16 letters or numbers. Do not use your real name.</p>
+    <div class="mprow"><button class="btn" type="button" id="mpHost">Start a match</button></div>
+    <p class="mpor">Or join a match</p>
+    <label class="flabel" for="mpCode">Match code</label>
+    <div class="mprow"><input id="mpCode" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn dark" type="button" id="mpJoin">Join</button></div>
+  </div>
+  <div id="mpWait" hidden>
+    <p class="eyebrow">Match code</p>
+    <p class="mpcode" id="mpCodeBig"></p>
+    <p id="mpWaitText">Give this code to the other player, or send them the invite. The match starts when they join.</p>
+    <div class="mprow"><button class="btn" type="button" id="mpInvite">Send an invite</button><button class="btn dark" type="button" id="mpCopy">Copy the link</button></div>
+  </div>
+  <div id="mpPlace" hidden>
+    <p class="eyebrow" id="mpVs"></p>
+    <p class="mpnote">Place your ships. Pick a ship, then pick the square for its front end.</p>
+    <div class="mpships" id="mpShips" role="group" aria-label="Ship to move"></div>
+    <div class="mpgrid" id="mpGrid" role="group" aria-label="Your waters, 7 by 7"></div>
+    <div class="mprow"><button class="btn dark" type="button" id="mpRotate">Rotate</button><button class="btn dark" type="button" id="mpShuffle">Shuffle</button><button class="btn" type="button" id="mpReady">Ready</button></div>
+  </div>
+  <p class="mpmsg" id="mpMsg" role="status" aria-live="polite"></p>
+  <div class="mprow end"><button class="btn ghost" type="button" id="mpClose">Close</button></div>
+</dialog>
 <dialog id="help" aria-labelledby="helpT">
   <h2 id="helpT">How to play</h2>
       <ul class="steps" id="steps">
@@ -366,6 +562,8 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
         <li><strong>Miss,</strong> <span>and the enemy fires back.</span></li>
         <li><strong>Sink</strong> <span>all four ships before the questions run out.</span></li>
       </ul>
+  <p style="margin:0 0 24px"><strong>Stockpile, then battle:</strong> answer 25 questions first. Each right answer adds a missile to your stockpile, and each wrong answer gives the enemy one. Three right in a row earns a blast missile, which hits five squares. Then you fight the battle with what you earned. A hit does not use up a missile.</p>
+  <p style="margin:0 0 24px"><strong>Play a friend:</strong> each of you plays on your own device. Choose your topics and level, start a match, and send the code. You both place your ships, and every right answer earns a shot at the other fleet.</p>
   <div class="row">
     <button class="btn" id="helpClose" type="button">Got it</button>
     <button class="btn ghost" id="replayBtn" type="button" style="padding:14px 22px;font-size:12px">Replay intro</button>
@@ -395,10 +593,12 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
         <div><dt>Enemy ships</dt><dd id="hudEnemy">4 of 4</dd></div>
         <div><dt>Your ships</dt><dd id="hudMe">4 of 4</dd></div>
         <div><dt>Correct</dt><dd id="hudQ">0 of 0</dd></div>
+        <div><dt>Points</dt><dd id="hudScore">0</dd></div>
       </dl>
     <div class="tools">
       <button class="helpicon" id="helpBtn2" type="button" aria-label="How to play">?</button>
       <button class="btn ghost" id="soundBtn" type="button" aria-pressed="true">Sound: On</button>
+      <button class="btn ghost" id="cineBtn" type="button" aria-pressed="true">Scenes: On</button>
       <button class="btn ghost" id="quitBtn" type="button">Close game</button>
     </div>
   </div>
@@ -429,23 +629,32 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
     </section>
 
     <!-- END -->
-    <section id="end" aria-labelledby="endH" hidden>
-      <p class="eyebrow" id="endEyebrow">Mission complete</p>
-      <h2 id="endH" tabindex="-1" style="font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;display:block"></h2>
-      <p class="lead" id="endLead" style="margin-top:10px"></p>
-      <p class="eyebrow" id="rankEyebrow">Your rank</p>
-      <p class="rank" id="rankName"></p>
-      <p class="ranknote" id="rankNote"></p>
-      <div class="endgrid">
-        <div><b id="endAsked">0%</b><span>final score</span></div>
-        <div><b id="endCorrect">0</b><span>questions correct</span></div>
-        <div><b id="endSunk">0</b><span>enemy ships sunk</span></div>
+    <section id="end" class="debrief" aria-labelledby="endH" hidden>
+      <div class="deb-radar" aria-hidden="true"></div>
+      <div class="deb-in">
+        <p class="eyebrow" id="endEyebrow">Mission complete</p>
+        <p class="verdict" id="endVerdict" aria-hidden="true"></p>
+        <h2 id="endH" tabindex="-1"></h2>
+        <p class="lead" id="endLead"></p>
+        <p class="scoreline" id="endScore"><span>Points</span><b id="endScoreNum">0</b><small id="endBest"></small></p>
+        <dl class="endgrid">
+          <div><dd id="endCorrect">0</dd><dt>Questions correct</dt></div>
+          <div><dd id="endAsked">0%</dd><dt>Final score</dt></div>
+          <div><dd id="endSunk">0</dd><dt>Enemy ships sunk</dt></div>
+          <div><dd id="endLost">0</dd><dt>Your ships lost</dt></div>
+        </dl>
+        <p class="eyebrow">Your rank</p>
+        <p class="rank" id="rankName"></p>
+        <p class="ranknote" id="rankNote"></p>
+        <div class="row deb-actions">
+          <button class="btn" id="againBtn" type="button">Play again</button>
+          <button class="btn ghost" id="menuBtn" type="button">Change question set</button>
+        </div>
+        <p class="deb-points" id="endPoints"></p>
       </div>
-      <h3 id="reviewH" style="font-family:var(--display);font-size:1.3rem;margin:0 0 12px">Questions you missed</h3>
-      <ul class="review" id="review"></ul>
-      <div class="row">
-        <button class="btn" id="againBtn" type="button">Play again</button>
-        <button class="btn ghost" id="menuBtn" type="button" style="padding:14px 26px;font-size:13px;align-self:flex-start">Change question set</button>
+      <div class="deb-review">
+        <h3 id="reviewH">Questions you missed</h3>
+        <ul class="review" id="review"></ul>
       </div>
     </section>
   <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -453,13 +662,15 @@ footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:v
 </dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="cinematic.js"></script>
 <script>
 /* ============================== GAME ============================== */
 (function(){
 "use strict";
 const N=7, COLS="ABCDEFG";
-const FLEET=[{name:"carrier",len:4},{name:"cruiser",len:3},{name:"submarine",len:3},{name:"destroyer",len:2}];
+const FLEET=[{name:"carrier",len:4},{name:"destroyer",len:3},{name:"submarine",len:3},{name:"patrol boat",len:2}];
 const $=id=>document.getElementById(id);
+if(window.parent!==window) document.documentElement.classList.add("framed");
 const RM=window.matchMedia("(prefers-reduced-motion: reduce)");
 const sleep=ms=>new Promise(r=>setTimeout(r,RM.matches?Math.min(ms,250):ms));
 const rnd=n=>Math.floor(Math.random()*n);
@@ -469,6 +680,18 @@ function el(tag,props,kids){const e=document.createElement(tag);if(props)for(con
   (kids||[]).forEach(c=>e.appendChild(typeof c==="string"?document.createTextNode(c):c));return e;}
 
 let S=null, PLAN={pool:[],count:25,mixed:false,level:"easy"};
+/* Two ways to play. "classic": each right answer fires a shot straight away. "stock": answer STOCK_Q questions first to
+   stockpile missiles, then fight the battle. STREAK right answers in a row earn a blast missile. */
+let MODE="classic"; const STOCK_Q=25, STREAK=3;
+/* Points. The best score for each way of playing is kept on this device only. */
+const PTS={right:100,hit:50,ship:300,fleet:500,wrong:50};
+function addScore(n){ if(S){ S.score=Math.max(0,S.score+n); const d=$("hudScore"); if(d) d.textContent=S.score.toLocaleString(); } }
+function bestScore(mode,score){
+  let all={}; try{ all=JSON.parse(localStorage.getItem("gsPoints")||"{}")||{}; }catch(e){}
+  const old=typeof all[mode]==="number"?all[mode]:null;
+  if(old===null||score>old){ all[mode]=score; try{ localStorage.setItem("gsPoints",JSON.stringify(all)); }catch(e){} }
+  return old;
+}
 /* ---------- card bank and topics ----------
    Questions load from bible-card-bank.js the first time Old Testament or New Testament is checked.
    Cards tagged dok 1 are Easy, dok 2 are Advanced and dok 3 are Expert. Mixed challenge draws from all three.
@@ -741,6 +964,7 @@ function hud(){
   $("hudEnemy").textContent=afloat(S.enemy)+" of 4";
   $("hudMe").textContent=afloat(S.me)+" of 4";
   $("hudQ").textContent=S.correct+" of "+S.asked;
+  $("hudScore").textContent=S.score.toLocaleString();
 }
 function setTargeting(on,hint){
   $("enemySea").classList.toggle("targeting",on);
@@ -894,15 +1118,15 @@ const G3=(function(){
       stage=$("stage"); canvas=stage.querySelector("canvas"); va=new THREE.Vector3(); vb=new THREE.Vector3();
       R=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
       R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75)); R.outputEncoding=THREE.sRGBEncoding;
-      scene=new THREE.Scene(); const fog=new THREE.Color(0x0a1830); scene.background=fog;
+      scene=new THREE.Scene(); const fog=new THREE.Color(0x0a1118); scene.background=fog;
       cam=new THREE.PerspectiveCamera(38,4/3,.5,400);
       const sun=new THREE.Vector3(-.42,.36,-.83).normalize();
-      scene.add(new THREE.HemisphereLight(0xc4d6ff,0x1c2738,.95));
-      const dl=new THREE.DirectionalLight(0xffd7a3,1.35); dl.position.copy(sun).multiplyScalar(60); scene.add(dl);
+      scene.add(new THREE.HemisphereLight(0x9db4d6,0x10151c,.8));
+      const dl=new THREE.DirectionalLight(0xc9dcf5,1.15); dl.position.copy(sun).multiplyScalar(60); scene.add(dl);
       flashLight=new THREE.PointLight(0xffa64d,0,34,2); scene.add(flashLight);
       const geo=new THREE.PlaneGeometry(300,300,240,240); geo.rotateX(-Math.PI/2);
-      wu={uT:{value:0},uTarget:{value:0},uSun:{value:sun},uSunCol:{value:new THREE.Vector3(1,.76,.46)},uDeep:{value:new THREE.Vector3(.012,.055,.13)},uShal:{value:new THREE.Vector3(.03,.17,.3)},
-          uSkyT:{value:new THREE.Vector3(.10,.2,.42)},uSkyH:{value:new THREE.Vector3(.80,.62,.46)},uFog:{value:new THREE.Vector3(.012,.03,.085)},
+      wu={uT:{value:0},uTarget:{value:0},uSun:{value:sun},uSunCol:{value:new THREE.Vector3(.78,.86,1)},uDeep:{value:new THREE.Vector3(.004,.011,.02)},uShal:{value:new THREE.Vector3(.012,.036,.06)},
+          uSkyT:{value:new THREE.Vector3(.012,.024,.05)},uSkyH:{value:new THREE.Vector3(.24,.14,.1)},uFog:{value:new THREE.Vector3(.008,.014,.022)},
           uGA:{value:new THREE.Vector4(0,0,CELL,N)},uGB:{value:new THREE.Vector4(0,0,CELL,N)},uHi:{value:new THREE.Vector3(-1,-1,0)}};
       const water=new THREE.Mesh(geo,new THREE.ShaderMaterial({uniforms:wu,
         vertexShader:`uniform float uT;varying vec3 vW;float H(vec2 p,float t){float h=0.;${glH}return h;}
@@ -920,7 +1144,7 @@ const G3=(function(){
             vec3 col=mix(uDeep,uShal,clamp(.5+vW.y*1.5,0.,1.))*dif;col=mix(col,sky,fr*.85)+spec;
             vec2 la=(vW.xz-uGA.xy)/uGA.z,lb=(vW.xz-uGB.xy)/uGB.z;float ia=inside(la,uGA.w),ib=inside(lb,uGB.w);
             col+=vec3(.012,.03,.055)*(ia+ib);
-            float pulse=.6+.4*sin(uT*3.2);vec3 lc=vec3(.72,.8,.95);
+            float pulse=.6+.4*sin(uT*3.2);vec3 lc=vec3(.88,.72,.38);
             col=mix(col,mix(lc,vec3(1.,.76,.3),uTarget),line(lb,uGB.w)*mix(.42,.6+.35*pulse,uTarget));
             col=mix(col,lc,line(la,uGA.w)*.42);
             if(uHi.z>0.&&ib>0.){vec2 c=floor(lb);if(c.x==uHi.x&&c.y==uHi.y)col=mix(col,vec3(1.,.8,.35),.42*uHi.z);}
@@ -1066,10 +1290,13 @@ function hitFx(side,i){ if(use3d){ sfx.boom(); G3.boom(side,i); } else boom(mid(
 function missFx(side,i){ if(use3d){ sfx.splash(); G3.splash(side,i); } else splash(mid(side==="enemy"?eCell(i):mCell(i))); }
 
 /* ---------- questions ---------- */
+/* The next question. A two-player match has no set length, so its deck is shuffled again when it runs out. */
+function draw(){ if(!S.deck.length&&S.mp) S.deck=buildDeck(PLAN.pool,1e9,PLAN.mixed); return S.deck.shift(); }
 function nextQuestion(){
-  if(S.asked>=S.total) return finish(null);
-  S.phase="question"; setTargeting(false,"Answer a question to earn a shot");
-  const q=S.deck[S.asked];
+  const stock=S.mode==="stock";
+  if(!S.mp&&S.asked>=S.total) return stock?beginBattle():finish(null);
+  S.phase="question"; setTargeting(false,stock?"Answer all "+S.total+" questions to arm your fleet":"Answer a question to earn a shot");
+  const q=S.cur=draw();
   const h=el("h3",{id:"qText",tabindex:"-1",text:q.q});
   const pills=el("p",{class:"pills"});
   if(PLAN.mixed) pills.appendChild(el("span",{class:"pill",text:LEVELNAME[q.lv]}));
@@ -1078,7 +1305,7 @@ function nextQuestion(){
   const canPick=q.wrong.length>1, order=canPick?shuffle([q.ans].concat(q.wrong)):[];
   const modes=el("div",{class:"modes",role:"group","aria-label":"How to answer"});
   const mb={type:el("button",{class:"modebtn",type:"button",text:"Type it"}),choice:el("button",{class:"modebtn",type:"button",text:"Multiple choice"})};
-  function draw(focusMode){
+  function drawArea(focusMode){
     const mode=canPick?ANSMODE:"type"; area.textContent="";
     Object.keys(mb).forEach(k=>mb[k].setAttribute("aria-pressed",String(k===mode)));
     if(mode==="choice"){
@@ -1098,48 +1325,142 @@ function nextQuestion(){
     }
     if(focusMode) mb[mode].focus({preventScroll:true});
   }
-  Object.keys(mb).forEach(k=>{ mb[k].addEventListener("click",()=>{ ANSMODE=k; try{ localStorage.setItem(MODEKEY,k); }catch(e){} draw(true); }); if(canPick) modes.appendChild(mb[k]); });
-  draw(false);
-  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Question "+(S.asked+1)+" of "+S.total}),h,pills].concat(canPick?[modes]:[],[area]));
+  Object.keys(mb).forEach(k=>{ mb[k].addEventListener("click",()=>{ ANSMODE=k; try{ localStorage.setItem(MODEKEY,k); }catch(e){} drawArea(true); }); if(canPick) modes.appendChild(mb[k]); });
+  drawArea(false);
+  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Question "+(S.asked+1)+(S.mp?"":" of "+S.total)})].concat(stock?[stockLine()]:[],[h,pills],canPick?[modes]:[],[area]));
   $("panel").textContent=""; $("panel").appendChild(card);
   /* The answer box gets focus when the player is typing with a keyboard. Otherwise the question does, so a touch keyboard does not cover it. */
   const box=$("ansIn"); (box&&!window.matchMedia("(pointer: coarse)").matches?box:h).focus({preventScroll:true}); reveal(card);
 }
 function answer(typed,skipped,picked){
   if(S.phase!=="question") return;
-  const q=S.deck[S.asked]; S.phase="feedback"; S.asked++;
+  const q=S.cur, stock=S.mode==="stock"; S.phase="feedback"; S.asked++;
   const ok=picked!==undefined?picked:!skipped&&isRight(typed,q);
-  if(ok){ S.correct++; sfx.right(); } else { sfx.wrong(); S.missed.push({q,typed}); remember(q); }
+  let gotBlast=false, lost=0;
+  if(ok){ S.correct++; S.missRun=0; addScore(PTS.right); sfx.right(); if(stock){ S.ammo++; S.streak++; if(S.streak>=STREAK){ S.streak=0; S.blast++; gotBlast=true; } } }
+  else { sfx.wrong(); S.missed.push({q,typed}); remember(q); S.missRun++; lost=PTS.wrong*(S.missRun>1?2:1); addScore(-lost); if(stock){ S.eAmmo++; S.streak=0; } }
+  const lostText=lost?(S.missRun>1?" A second miss in a row counts twice: "+lost+" points off.":" "+lost+" points off."):"";
   hud();
-  const head=el("p",{class:"big",id:"fbHead",tabindex:"-1",text:ok?"Correct. Fire on any square.":"Not quite. The enemy gets a shot."});
+  const last=stock&&S.asked>=S.total;
+  const headText=stock?(ok?"Correct. One missile added."+(gotBlast?" "+STREAK+" in a row earns a blast missile.":""):"Not quite. The enemy gets a missile."+lostText)
+    :ok?"Correct. Fire on any square.":(S.mp?"Not quite. No shot this time.":"Not quite. The enemy gets a shot.")+lostText;
+  const head=el("p",{class:"big",id:"fbHead",tabindex:"-1",text:headText});
   const list=el("ul",{class:"opts"});
   list.appendChild(el("li",{class:"res right"},[el("b",{text:q.ans}),el("span",{class:"tag",text:"Correct answer"})].concat(q.ref?[el("p",{text:q.ref})]:[])));
   if(!ok) list.appendChild(el("li",{class:"res picked"},[el("b",{text:skipped?"No answer":typed}),el("span",{class:"tag",text:"Your answer"})]));
   if(q.note) list.appendChild(el("li",{class:"res"},[el("span",{class:"tag",text:"Translation note"}),el("p",{text:q.note})]));
-  const go=el("button",{class:"btn dark",type:"button",text:ok?"Go to the grid":"Continue"});
-  go.addEventListener("click",()=>{ if(!ok) return enemyTurn(); if(S.phase==="fire"){ eCell(S.focus).focus({preventScroll:true}); if(use3d) G3.setFocus(S.focus); const t=boardEl("enemy"); reveal(t); nudge(t); say("Pick any square on the enemy grid to fire."); } });
-  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Answer and Bible reference"}),head,go,el("p",{text:q.q}),list]);
+  const go=el("button",{class:"btn dark",type:"button",text:stock?(last?"Start the battle":"Next question"):ok?"Go to the grid":"Continue"});
+  go.addEventListener("click",()=>{ if(stock){ if(S.phase!=="feedback") return; return last?beginBattle():nextQuestion(); }
+    if(!ok){ if(S.phase!=="feedback") return; return S.mp?nextQuestion():enemyTurn(); }
+    showBoard("enemy"); try{ if(S.phase==="fire") eCell(S.focus).focus({preventScroll:true}); }catch(e){} });
+  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Answer and Bible reference"}),head].concat(stock?[stockLine()]:[],[go,el("p",{text:q.q}),list]));
   $("panel").textContent=""; $("panel").appendChild(card);
   head.focus({preventScroll:true}); reveal(card);
+  if(stock){ say(headText+" The answer is "+q.ans+". You have "+ammoWords()+". The enemy has "+S.eAmmo+"."+(last?" That was the last question. Start the battle.":"")); return; }
   if(ok){ S.phase="fire"; setTargeting(true,"Your shot: pick any square"); if(S.enemy.shots[S.focus]){ const free=S.enemy.shots.findIndex(v=>!v); if(free>-1) moveFocus(free,false); } }
-  say(ok?"Correct. The answer is "+q.ans+". Pick any square on the enemy grid to fire.":"Not quite. The answer is "+q.ans+".");
+  say(ok?"Correct. The answer is "+q.ans+". Pick any square on the enemy grid to fire.":"Not quite. The answer is "+q.ans+"."+lostText);
 }
-function reveal(node){ try{ node.scrollIntoView({block:"nearest",behavior:RM.matches?"auto":"smooth"}); }catch(e){}
-  /* Inside an iframe, also ask the parent page to bring this part into view. The embed code listens for this message. */
-  try{ if(window.parent!==window){ const r=node.getBoundingClientRect(); window.parent.postMessage({type:"iframe-scroll",id:"galilee-strike",top:Math.round(r.top+window.scrollY),height:Math.round(r.height)},"*"); } }catch(e){} }
-/* Go to the grid: a short gold outline shows the player where to fire. */
-function nudge(node){ node.classList.remove("nudge"); void node.offsetWidth; node.classList.add("nudge"); setTimeout(()=>node.classList.remove("nudge"),1500); }
-function status(title,text){
-  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Status"}),el("p",{class:"big",text:title}),el("p",{text:text||""})]);
+function reveal(node){ document.querySelector(".field").classList.remove("atgrid"); try{ node.scrollIntoView({block:"nearest",behavior:"auto"}); }catch(e){} tellHost(node); }
+function tellHost(node){ if(window.parent===window) return; setTimeout(()=>{ try{ const r=node.getBoundingClientRect(); window.parent.postMessage({type:"iframe-scroll",id:"galilee-strike",top:Math.max(0,Math.round(r.top+window.scrollY)-12),height:Math.round(r.height)},"*"); }catch(e){} },60); }
+/* Bring a board to the middle of the screen and flash its edge. The jump is instant and repeated, because a smooth
+   scroll is cancelled when the page changes height, which is why the button sometimes seemed to do nothing. */
+function showBoard(side){
+  const node=boardEl(side), small=matchMedia("(max-width:860px)").matches;
+  document.querySelector(".field").classList.add("atgrid");
+  const go=()=>{ try{ node.scrollIntoView({block:small?"start":"center",behavior:"auto"}); }catch(e){} };
+  go(); setTimeout(go,160); setTimeout(go,480); tellHost(node);
+  node.classList.add("lookhere"); clearTimeout(showBoard.t); showBoard.t=setTimeout(()=>{ boardEl("enemy").classList.remove("lookhere"); boardEl("me").classList.remove("lookhere"); },1200);
+}
+function status(title,text,extra){
+  const card=el("div",{class:"card"},[el("p",{class:"eyebrow",text:"Status"}),el("p",{class:"big",text:title})].concat(S&&S.mode==="stock"&&S.asked>=S.total?[stockLine()]:[],[el("p",{text:text||""})],extra||[]));
   $("panel").textContent=""; $("panel").appendChild(card);
 }
 
 /* ---------- player fires ---------- */
+/* ---------- stockpile mode ---------- */
+const plural=(n,w)=>n+" "+w+(n===1?"":"s");
+function ammoWords(){ return plural(S.ammo,"missile")+(S.blast?" and "+plural(S.blast,"blast missile"):""); }
+function stockLine(){
+  return el("ul",{class:"stockline","aria-label":"Missile count"},[el("li",{text:"Your missiles: "+S.ammo}),el("li",{text:"Blast missiles: "+S.blast}),el("li",{text:"Enemy missiles: "+S.eAmmo})]);
+}
+/* Standard or blast missile. Shown only when the player holds a blast missile. */
+function armChooser(){
+  if(!S.blast) { S.useBlast=false; return []; }
+  if(!S.ammo) S.useBlast=true;
+  const wrap=el("div",{class:"arms",role:"group","aria-label":"Choose a missile"});
+  const mk=(blast,label)=>{ const b=el("button",{class:"armbtn",type:"button","aria-pressed":String(S.useBlast===blast),text:label});
+    b.addEventListener("click",()=>{ S.useBlast=blast; [...wrap.children].forEach(x=>x.setAttribute("aria-pressed",String(x===b))); say(blast?"Blast missile chosen. It hits the square you pick and the four squares next to it.":"Standard missile chosen."); }); return b; };
+  if(S.ammo) wrap.appendChild(mk(false,"Standard missile ("+S.ammo+")"));
+  wrap.appendChild(mk(true,"Blast missile ("+S.blast+")"));
+  return [el("p",{text:"A blast missile hits the square you pick and the four squares next to it."}),wrap];
+}
+function beginBattle(){
+  S.turn="me"; sfx.ping();
+  say("The battle begins. You have "+ammoWords()+". The enemy has "+plural(S.eAmmo,"missile")+".");
+  battleNext("The battle begins.");
+}
+/* Decides who fires next. The battle ends when a fleet is sunk or both sides are out of missiles. */
+function battleNext(msg){
+  if(afloat(S.enemy)===0) return finish(true);
+  if(afloat(S.me)===0) return finish(false);
+  const mine=S.ammo+S.blast>0, theirs=S.eAmmo>0;
+  if(!mine&&!theirs) return finishStock();
+  if(S.turn==="me"&&!mine) S.turn="enemy"; else if(S.turn==="enemy"&&!theirs) S.turn="me";
+  if(S.turn==="me") enterFire(msg||"Your turn."); else enemyTurn();
+}
+function finishStock(){
+  const sunk=4-afloat(S.enemy), lost=4-afloat(S.me), myHits=S.enemy.shots.filter(v=>v===2).length, theirHits=S.me.shots.filter(v=>v===2).length;
+  finish(sunk>lost?true:sunk<lost?false:myHits>theirHits?true:myHits<theirHits?false:null,true);
+}
+/* ---------- battle scenes: a short film of each shot, from cinematic.js ---------- */
+const SHIPART={"carrier":"cv","destroyer":"dd","submarine":"ss","patrol boat":"pb"};
+let cineOn=true; try{ cineOn=localStorage.getItem("gsCine")!=="off"; }catch(e){}
+function setCine(on){ cineOn=on; try{ localStorage.setItem("gsCine",on?"on":"off"); }catch(e){} const b=$("cineBtn"); if(b){ b.setAttribute("aria-pressed",String(on)); b.textContent="Scenes: "+(on?"On":"Off"); b.hidden=!(window.VSCine&&VSCine.ok)||RM.matches; } }
+/* Plays the scene for a shot at square i (cells lists every square the shot covers; side is the fleet being fired on). Falls back to the plain shot if scenes are off or cannot run. */
+async function shotScene(i,cells,side){
+  side=side||"enemy"; const F=S[side], C=window.VSCine; if(!C||!C.ok||!cineOn||RM.matches) return shot(side,i);
+  let kind="miss", ship=null; const add={};
+  for(const k of cells){ const si=F.map[k]; if(si===-1||F.shots[k]) continue; const sh=F.ships[si]; add[si]=(add[si]||0)+1; if(kind==="miss"){ kind="hit"; ship=sh; } if(kind!=="sink"&&sh.hits+add[si]===sh.len){ kind="sink"; ship=sh; } }
+  if(use3d) G3.run(false);
+  let played=false;
+  try{ played=await C.play({kind,ship:ship?SHIPART[ship.name]:null,grid:name(i),incoming:side==="me",ac:soundOn?audio():null,host:$("pop"),anchor:use3d?$("stage"):boardEl(side),onOff:()=>{ setCine(false); say("Battle scenes are off. Use the Scenes button to turn them back on."); },scroll:el=>tellHost(el)}); }catch(e){ played=false; }
+  if(use3d&&!$("play").hidden) G3.run(true);
+  if(!played) return shot(side,i);
+}
+/* Marks one enemy square as hit or missed and plays the effect. */
+function strike(k){
+  const cell=eCell(k), si=S.enemy.map[k]; cell.classList.add("shot");
+  if(si===-1){ S.enemy.shots[k]=1; cell.classList.add("miss"); cell.setAttribute("aria-label",name(k)+", miss"); missFx("enemy",k); return {hit:false}; }
+  S.enemy.shots[k]=2; const sh=S.enemy.ships[si]; sh.hits++; addScore(PTS.hit);
+  cell.classList.add("hit"); cell.querySelector(".mark").textContent="\u2715"; cell.setAttribute("aria-label",name(k)+", hit"); hitFx("enemy",k);
+  if(sh.hits===sh.len){ sh.sunk=true; addScore(PTS.ship); sh.cells.forEach((ci,j)=>{const c=eCell(ci); c.classList.add("ship","sunk"); c.dataset.o=sh.horiz?"h":"v"; c.dataset.end=j===0?"start":j===sh.len-1?"end":"mid"; c.setAttribute("aria-label",name(ci)+", hit, enemy "+sh.name+" sunk");}); return {hit:true,sunk:sh}; }
+  return {hit:true};
+}
+async function fireStock(i){
+  S.phase="anim"; setTargeting(false,"Firing");
+  const blast=S.blast>0&&(S.useBlast||!S.ammo);
+  const r=Math.floor(i/N), c=i%N;
+  const cells=blast?[[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([y,x])=>y>=0&&y<N&&x>=0&&x<N).map(([y,x])=>y*N+x).filter(k=>!S.enemy.shots[k]):[i];
+  await shotScene(i,cells);
+  let hits=0; const sunk=[];
+  for(const k of cells){ const res=strike(k); if(res.hit) hits++; if(res.sunk) sunk.push(res.sunk); if(blast) await sleep(160); }
+  if(blast) S.blast--; else if(!hits) S.ammo--;
+  let msg=blast?"Blast at "+name(i)+": "+plural(hits,"hit")+" and "+plural(cells.length-hits,"miss").replace("misss","misses")+".":(hits?"Hit at "+name(i)+".":"Miss at "+name(i)+".");
+  for(const sh of sunk){ msg+=" You sank the enemy "+sh.name+"."; toast(boardEl("enemy"),"Enemy "+sh.name+" sunk"); if(use3d) G3.sink("enemy",sh); await sleep(250); sfx.sunk(); }
+  hud(); say(msg+" You have "+ammoWords()+" left.");
+  if(!hits) status(msg,"A miss uses up the missile.");
+  await sleep(hits?900:1100); if(S.phase!=="anim") return;
+  S.turn=hits?"me":"enemy";
+  battleNext(msg+(hits?" A hit does not use up a missile, so fire again.":""));
+}
 function enterFire(msg){
   S.phase="fire"; setTargeting(true,"Your shot: pick any square");
-  status("Your shot",msg+" Pick any square. Enemy ships are hidden.");
+  if(S.mode==="stock"){ status("Your shot",msg+" Pick any square. Enemy ships are hidden.",armChooser());
+    /* On a phone the grid sits below this box, so the view stops at the missile buttons and the grid follows right under them. */
+    setTimeout(()=>{ const a=document.querySelector("#panel .arms"); if(a&&S.phase==="fire"&&matchMedia("(max-width:860px)").matches){ try{ a.scrollIntoView({block:"start",behavior:"auto"}); }catch(e){} tellHost(a); } },520); }
+  else status("Your shot",msg+" Pick any square. Enemy ships are hidden.");
   if(S.enemy.shots[S.focus]) { const free=S.enemy.shots.findIndex(v=>!v); if(free>-1) moveFocus(free,false); }
-  const c=eCell(S.focus); c.focus({preventScroll:true}); reveal(boardEl("enemy")); sfx.ping();
+  const c=eCell(S.focus); c.focus({preventScroll:true}); showBoard("enemy"); sfx.ping();
 }
 function moveFocus(i,focus){
   eCell(S.focus).tabIndex=-1; S.focus=i; const c=eCell(i); c.tabIndex=0; if(focus!==false){ c.focus(); if(use3d) G3.setFocus(i); }
@@ -1147,21 +1468,29 @@ function moveFocus(i,focus){
 async function fireAt(i){
   if(S.phase==="fire"&&S.enemy.shots[i]){ const m="You already fired on "+name(i)+". Pick another square."; $("stageHint").textContent=m; $("enemyHint").textContent=m; say(m); return; }
   if(S.phase!=="fire") return;
+  if(S.mp){ /* in a match the other player's device says what the shot hit */
+    S.phase="anim"; setTargeting(false,"Firing");
+    const res=await mpFire(i); if(S.phase!=="anim") return;
+    if(!res){ S.phase="fire"; setTargeting(true,"Your shot: pick any square"); status("No answer","The other player's device did not answer. Check the connection, then pick the square again."); say("No answer from the other player. Pick the square again."); return; }
+    S.enemy.map[i]=res.hit?res.si:-1; if(res.sunk){ const sh=S.enemy.ships[res.si]; sh.cells=res.cells; sh.horiz=!!res.horiz; }
+    S.phase="fire";
+  }
+  if(S.mode==="stock") return fireStock(i);
   S.phase="anim"; setTargeting(false,"Firing");
   const cell=eCell(i);
-  await shot("enemy",i);
+  await shotScene(i,[i]);
   const si=S.enemy.map[i]; cell.classList.add("shot");
   if(si===-1){
     S.enemy.shots[i]=1; cell.classList.add("miss"); cell.setAttribute("aria-label",name(i)+", miss");
-    missFx("enemy",i); status("Miss at "+name(i),S.asked>=S.total?"That was your last question.":"Answer the next question to fire again."); say("Miss at "+name(i)+".");
+    missFx("enemy",i); status("Miss at "+name(i),!S.mp&&S.asked>=S.total?"That was your last question.":"Answer the next question to fire again."); say("Miss at "+name(i)+".");
     await sleep(1100); if(S.phase==="anim") nextQuestion(); return;
   }
-  S.enemy.shots[i]=2; const sh=S.enemy.ships[si]; sh.hits++;
+  S.enemy.shots[i]=2; const sh=S.enemy.ships[si]; sh.hits++; addScore(PTS.hit);
   cell.classList.add("hit"); cell.querySelector(".mark").textContent="✕"; cell.setAttribute("aria-label",name(i)+", hit");
   hitFx("enemy",i);
   let msg="Hit at "+name(i)+".";
   if(sh.hits===sh.len){
-    sh.sunk=true; sh.cells.forEach((ci,k)=>{const c=eCell(ci); c.classList.add("ship","sunk"); c.dataset.o=sh.horiz?"h":"v"; c.dataset.end=k===0?"start":k===sh.len-1?"end":"mid"; c.setAttribute("aria-label",name(ci)+", hit, enemy "+sh.name+" sunk");});
+    sh.sunk=true; addScore(PTS.ship); sh.cells.forEach((ci,k)=>{const c=eCell(ci); c.classList.add("ship","sunk"); c.dataset.o=sh.horiz?"h":"v"; c.dataset.end=k===0?"start":k===sh.len-1?"end":"mid"; c.setAttribute("aria-label",name(ci)+", hit, enemy "+sh.name+" sunk");});
     msg+=" You sank the enemy "+sh.name+"."; toast(boardEl("enemy"),"Enemy "+sh.name+" sunk"); if(use3d) G3.sink("enemy",sh); await sleep(250); sfx.sunk();
   }
   hud(); say(msg);
@@ -1181,18 +1510,20 @@ function aiPick(){
 }
 async function enemyTurn(){
   S.phase="enemy"; setTargeting(false,"Enemy is firing");
-  status("Enemy is firing","A wrong answer gives the enemy a shot at your fleet."); reveal(boardEl("me"));
+  const stock=S.mode==="stock";
+  status("Enemy is firing",stock?"The enemy earned a missile for each wrong answer.":"A wrong answer gives the enemy a shot at your fleet."); showBoard("me");
   await sleep(700);
   for(;;){
     if(S.phase!=="enemy") return;
     const i=aiPick(), cell=mCell(i);
-    await shot("me",i);
+    await shotScene(i,[i],"me");
     if(S.phase!=="enemy") return;
     const si=S.me.map[i];
     if(si===-1){
       S.me.shots[i]=1; cell.classList.add("miss"); missFx("me",i);
-      status("The enemy missed at "+name(i),"Your fleet is safe for now."); say("The enemy missed at "+name(i)+"."); describeFleet();
-      await sleep(1200); if(S.phase==="enemy") nextQuestion(); return;
+      if(stock) S.eAmmo--;
+      status("The enemy missed at "+name(i),stock?"That miss used up an enemy missile.":"Your fleet is safe for now."); say("The enemy missed at "+name(i)+"."); describeFleet();
+      await sleep(1200); if(S.phase==="enemy"){ if(stock){ S.turn="me"; battleNext("The enemy missed at "+name(i)+"."); } else nextQuestion(); } return;
     }
     S.me.shots[i]=2; const sh=S.me.ships[si]; sh.hits++;
     cell.classList.add("hit"); cell.querySelector(".mark").textContent="✕"; hitFx("me",i);
@@ -1206,21 +1537,6 @@ async function enemyTurn(){
   }
 }
 
-/* ---------- screens ---------- */
-function show(id){
-  const pop=$("pop");
-  if(id==="start"){ if(pop.open) pop.close(); return; }
-  $("play").hidden=id!=="play"; $("end").hidden=id!=="end";
-  if(!pop.open){ if(pop.showModal) pop.showModal(); else pop.setAttribute("open",""); }
-  try{ window.scrollTo(0,0); }catch(e){}
-  G3.run(id==="play");
-}
-function start(){
-  audio(); keepAudible(true); gameSoundIn(); stopMusic(); ocean(true);
-  const deck=buildDeck(PLAN.pool,PLAN.count,PLAN.mixed);
-  S={phase:"question",enemy:makeFleet(),me:makeFleet(),deck,total:deck.length,asked:0,correct:0,missed:[],ai:[],focus:24};
-  show("play"); buildBoards(); hud(); nextQuestion();
-}
 /* Ranks by final score. Each entry is [lowest percent, rank name]. The best score at each level is kept on this device. */
 const RANKS=[[95,"Bible Scholar"],[85,"Scribe"],[70,"Disciple"],[50,"Student"],[0,"Seeker"]], BESTKEY="galilee-strike-best";
 const rankFor=pct=>RANKS.find(r=>pct>=r[0]);
@@ -1237,25 +1553,187 @@ function showRank(pct){
   $("rankName").textContent=r[1]; $("rankNote").textContent=parts.join(" ");
   return r[1];
 }
-/* won is true when the enemy fleet is sunk, false when the player's fleet is sunk, and null when the questions run out. */
-function finish(won){
-  S.phase="end"; setTargeting(false,"");
-  const sunk=4-afloat(S.enemy), pct=S.asked?Math.round(100*S.correct/S.asked):0;
-  $("endEyebrow").textContent=won?"Mission complete":won===false?"Mission over":"Out of questions";
-  $("endH").textContent=won?"You sank the enemy fleet.":won===false?"Your fleet went down.":"You answered all "+S.total+" questions.";
-  $("endLead").textContent=won?"Every shot you fired was earned with a correct answer.":won===false?"Review the questions below, then play again to earn more shots.":
-    "You sank "+sunk+" of 4 enemy ships and kept "+afloat(S.me)+" of 4 of your own.";
-  $("endCorrect").textContent=S.correct+" of "+S.asked; $("endAsked").textContent=pct+"%"; $("endSunk").textContent=sunk;
+
+/* ---------- screens ---------- */
+function show(id){
+  const pop=$("pop");
+  if(id==="start"){ if(pop.open) pop.close(); return; }
+  $("play").hidden=id!=="play"; $("end").hidden=id!=="end";
+  if(!pop.open){ if(pop.showModal) pop.showModal(); else pop.setAttribute("open",""); }
+  try{ window.scrollTo(0,0); }catch(e){}
+  G3.run(id==="play");
+  if(id==="play"&&window.VSCine&&VSCine.ok&&cineOn&&!RM.matches) setTimeout(()=>{ try{ VSCine.preload(); }catch(e){} setCine(cineOn); },600);
+}
+/* ---------- two-player matches ----------
+   Two devices join the same match code. Messages go through Supabase Realtime (broadcast only, nothing is stored).
+   Each player answers their own questions. A right answer earns a shot, and the other device reports what it hit.
+   Only a tag and the shots are sent. No names or accounts. */
+const MPX={on:false,id:Math.random().toString(36).slice(2,10),code:"",host:false,peer:"",peerTag:"",tag:"",layout:null,sel:0,ready:false,peerReady:false,started:false,conn:null,seq:0,wait:{},cfg:null,timers:[]};
+const MPSRV={url:"https://gdklvwbbjfwwjeicfzcf.supabase.co",key:"sb_publishable_uo1D7d2L8VDx9A2Mxze2gQ_N2MGGBTW"};   /* the match server. This is the public browser key. */
+const MP_LOCAL=/[?&]mptest\b/.test(location.search);   /* test switch: two tabs on one computer talk directly, without the server */
+const mpMsg=t=>{ $("mpMsg").textContent=t||""; };
+const mpStep=id=>{ ["mpLobby","mpWait","mpPlace"].forEach(k=>$(k).hidden=k!==id); };
+const mpLater=(f,ms)=>{ const t=window.setTimeout(f,ms); MPX.timers.push(t); return t; };
+function mpScript(src){ return new Promise((res,rej)=>{ if(window.supabase&&window.supabase.createClient) return res(); const t=document.createElement("script"); t.src=src; t.onload=()=>res(); t.onerror=()=>rej(new Error("load")); document.head.appendChild(t); }); }
+async function mpConnect(code){
+  const onMsg=m=>{ try{ mpRecv(m); }catch(e){} };
+  if(MP_LOCAL){ const bc=new BroadcastChannel("gs-"+code); bc.onmessage=e=>onMsg(e.data); return {send:o=>bc.postMessage(o),close:()=>{ try{ bc.close(); }catch(e){} }}; }
+  await mpScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
+  const client=MPX.client||(MPX.client=window.supabase.createClient(MPSRV.url,MPSRV.key,{auth:{persistSession:false,autoRefreshToken:false}}));
+  const ch=client.channel("gs-"+code,{config:{broadcast:{self:false},presence:{key:MPX.id}}});
+  ch.on("broadcast",{event:"m"},p=>onMsg(p&&p.payload));
+  ch.on("presence",{event:"leave"},p=>{ if(p&&p.key&&p.key===MPX.peer) onMsg({t:"bye",from:p.key}); });
+  await new Promise((res,rej)=>{ const t=window.setTimeout(()=>rej(new Error("timeout")),12000); ch.subscribe(st=>{ if(st==="SUBSCRIBED"){ clearTimeout(t); res(); } else if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"){ clearTimeout(t); rej(new Error(st)); } }); });
+  try{ await ch.track({tag:MPX.tag}); }catch(e){}
+  return {send:o=>{ try{ ch.send({type:"broadcast",event:"m",payload:o}); }catch(e){} },close:()=>{ try{ client.removeChannel(ch); }catch(e){} }};
+}
+const mpSend=o=>{ if(MPX.conn) MPX.conn.send(Object.assign({from:MPX.id},o)); };
+function mpEnd(){ if(!MPX.on&&!MPX.conn) return; MPX.timers.forEach(t=>clearTimeout(t)); MPX.timers=[]; try{ mpSend({t:"bye"}); }catch(e){} const c=MPX.conn; MPX.conn=null; if(c) window.setTimeout(()=>c.close(),300);
+  Object.assign(MPX,{on:false,code:"",host:false,peer:"",peerTag:"",layout:null,ready:false,peerReady:false,started:false,beat:false,wait:{},cfg:null}); }
+const mpTagNow=()=>{ const v=$("mpTag").value.trim().replace(/[^A-Za-z0-9 _-]/g,"").slice(0,16); try{ localStorage.setItem("gsTag",v); }catch(e){} return v; };
+const mpLink=()=>location.origin+location.pathname+"?join="+MPX.code;
+async function mpHost(){
+  const sb=pickedSubjects(), tp=pickedTopics(), lv=$("levelSel").value;
+  if(!sb.length||!tp.length||!lv){ mpMsg("First close this box and choose Old or New Testament, a topic and a level. The other player gets the same questions."); return; }
+  const pool=tp.flatMap(k=>TOPICS.find(x=>x.key===k).sets[lv]); if(!pool.length){ mpMsg("That choice has no questions. Pick another topic or level."); return; }
+  PLAN={pool,count:+$("countSel").value||25,mixed:lv==="mixed",level:lv};
+  mpEnd(); MPX.tag=mpTagNow()||"Player 1"; MPX.host=true; MPX.on=true; MPX.cfg={subjects:sb,topics:tp,level:lv};
+  MPX.code=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[rnd(24)]).join("");
+  mpMsg("Setting up the match."); $("mpHost").disabled=true;
+  try{ MPX.conn=await mpConnect(MPX.code); }catch(e){ $("mpHost").disabled=false; mpEnd(); mpMsg("The match server could not be reached. Check the connection and try again."); return; }
+  $("mpHost").disabled=false; $("mpCodeBig").textContent=MPX.code; mpStep("mpWait"); { const n=buildDeck(PLAN.pool,1e9,false).length; mpMsg(n<40?"Your choices have only "+n+" questions, so some will repeat. For more, close this and add topics.":""); } $("mpInvite").focus();
+}
+async function mpJoin(code){
+  code=(code||$("mpCode").value).toUpperCase().replace(/[^A-Z]/g,"").slice(0,4);
+  if(code.length!==4){ mpMsg("Type the 4 letter match code."); $("mpCode").focus(); return; }
+  mpEnd(); MPX.tag=mpTagNow()||"Player 2"; MPX.host=false; MPX.on=true; MPX.code=code; mpMsg("Joining match "+code+"."); $("mpJoin").disabled=true;
+  try{ MPX.conn=await mpConnect(code); }catch(e){ $("mpJoin").disabled=false; mpEnd(); mpMsg("The match server could not be reached. Check the connection and try again."); return; }
+  $("mpJoin").disabled=false;
+  let tries=0; const hello=()=>{ if(!MPX.on||MPX.peer) return; if(tries++>=6){ mpEnd(); mpMsg("No match was found with that code. Check the code with the other player."); return; } mpSend({t:"hello",tag:MPX.tag}); mpLater(hello,1500); }; hello();
+}
+async function mpUseConfig(c){   /* the joining player loads the same subject, topics and level as the host */
+  subjBoxes.forEach(b=>{ const want=c.subjects.indexOf(b.value)>-1; if(b.checked!==want){ b.checked=want; b.dispatchEvent(new Event("change",{bubbles:true})); } });
+  for(let k=0;k<80;k++){ if(c.topics.every(t=>TOPICS.find(x=>x.key===t))) break; await new Promise(r=>window.setTimeout(r,250)); }
+  const sets=c.topics.map(t=>TOPICS.find(x=>x.key===t)).filter(Boolean); if(sets.length!==c.topics.length) return false;
+  const pool=sets.flatMap(t=>t.sets[c.level]||[]); if(!pool.length) return false;
+  $("levelSel").value=c.level; PLAN={pool,count:25,mixed:c.level==="mixed",level:c.level}; return true;
+}
+function mpToPlace(){ MPX.layout=makeFleet(); MPX.sel=0; MPX.ready=false; $("mpReady").disabled=false; $("mpVs").textContent=MPX.tag+" against "+(MPX.peerTag||"the other player"); mpStep("mpPlace"); mpDraw(); mpMsg("The other player has joined."); try{ $("mpShips").querySelector("button").focus(); }catch(e){} }
+function mpDraw(){
+  const f=MPX.layout, sh=$("mpShips"), g=$("mpGrid"); sh.textContent=""; g.textContent="";
+  f.ships.forEach((x,si)=>{ const b=el("button",{type:"button","aria-pressed":String(si===MPX.sel),text:x.name.charAt(0).toUpperCase()+x.name.slice(1)+" ("+x.len+")"}); b.addEventListener("click",()=>{ MPX.sel=si; mpDraw(); mpMsg(""); $("mpShips").children[si].focus(); }); sh.appendChild(b); });
+  for(let i=0;i<N*N;i++){ const si=f.map[i], b=el("button",{type:"button",class:"mpcell"+(si>-1?" ship":"")+(si===MPX.sel?" sel":""),"aria-label":name(i)+(si>-1?", "+f.ships[si].name:", empty")});
+    b.addEventListener("click",()=>{ if(MPX.ready) return; const m=mpPut(MPX.sel,Math.floor(i/N),i%N,f.ships[MPX.sel].horiz); mpDraw(); mpMsg(m||("Moved the "+f.ships[MPX.sel].name+" to "+name(i)+".")); $("mpGrid").children[i].focus(); }); g.appendChild(b); }
+}
+function mpPut(si,r,c,horiz){ const f=MPX.layout, len=f.ships[si].len; if(horiz?c+len>N:r+len>N) return "The "+f.ships[si].name+" does not fit there.";
+  const cells=[]; for(let k=0;k<len;k++) cells.push(horiz?r*N+c+k:(r+k)*N+c); if(cells.some(i=>f.map[i]!==-1&&f.map[i]!==si)) return "Another ship is in the way.";
+  f.ships[si].cells.forEach(i=>f.map[i]=-1); cells.forEach(i=>f.map[i]=si); f.ships[si].cells=cells; f.ships[si].horiz=horiz; return ""; }
+function mpBegin(){ if(MPX.started) return; MPX.started=true; const d=$("mp"); if(d.open) d.close(); MODE="classic"; start(); say("The match has started. You are playing "+(MPX.peerTag||"the other player")+"."); }
+function mpReadyNow(){ if(MPX.ready) return; MPX.ready=true; $("mpReady").disabled=true; mpSend({t:"ready"}); if(MPX.peerReady) return mpBegin(); mpMsg("Ready. Waiting for the other player to finish placing ships.");
+  const again=()=>{ if(MPX.on&&MPX.ready&&!MPX.started){ mpSend({t:"ready"}); mpLater(again,2000); } }; mpLater(again,2000); }
+/* Fires on the other player's square and waits for their device to answer. Asks again twice before giving up. */
+function mpFire(cell){ return new Promise(res=>{ const n=++MPX.seq; let done=false; const fin=v=>{ if(done) return; done=true; delete MPX.wait[n]; res(v); };
+  MPX.wait[n]=fin; mpSend({t:"fire",n,cell}); mpLater(()=>{ if(!done) mpSend({t:"fire",n,cell}); },2500); mpLater(()=>{ if(!done) mpSend({t:"fire",n,cell}); },5000); mpLater(()=>fin(null),8500); }); }
+/* The other player fired on square i of this fleet. Marks the board and returns what the shot did. */
+function mpIncoming(i){
+  const F=S.me, si=F.map[i], out={cell:i,hit:si>-1,si};
+  if(!F.shots[i]){ const cell=mCell(i);
+    if(si===-1){ F.shots[i]=1; cell.classList.add("miss"); missFx("me",i); say("The other player missed at "+name(i)+"."); }
+    else { F.shots[i]=2; const sh=F.ships[si]; sh.hits++; cell.classList.add("hit"); cell.querySelector(".mark").textContent="\u2715"; hitFx("me",i); let msg="The other player hit your "+sh.name+" at "+name(i)+".";
+      if(sh.hits===sh.len){ sh.sunk=true; sh.cells.forEach(ci=>mCell(ci).classList.add("sunk")); msg="The other player sank your "+sh.name+"."; toast(boardEl("me"),"Your "+sh.name+" was sunk"); sfx.sunk(); if(use3d) G3.sink("me",sh); }
+      say(msg); }
+    hud(); describeFleet(); }
+  if(si>-1&&F.ships[si].sunk){ out.sunk=true; out.cells=F.ships[si].cells; out.horiz=F.ships[si].horiz; }
+  out.lost=afloat(F)===0; if(out.lost) window.setTimeout(()=>{ if(S&&S.mp&&S.phase!=="end") finish(false); },1400);
+  return out;
+}
+function mpRecv(m){
+  if(!m||!MPX.on||m.from===MPX.id) return;
+  if(m.t==="hello"){ if(!MPX.host) return; if(MPX.peer&&MPX.peer!==m.from) return mpSend({t:"full",to:m.from}); const first=!MPX.peer; MPX.peer=m.from; MPX.peerTag=String(m.tag||"Player 2").slice(0,16); mpSend(Object.assign({t:"config",to:m.from,tag:MPX.tag},MPX.cfg)); if(first) mpToPlace(); return; }
+  if(m.to&&m.to!==MPX.id) return;
+  if(m.t==="full"){ if(!MPX.peer){ mpEnd(); mpMsg("That match already has two players."); } return; }
+  if(m.t==="config"){ if(MPX.host||MPX.peer) return; MPX.peer=m.from; MPX.peerTag=String(m.tag||"Player 1").slice(0,16); mpMsg("Loading the questions.");
+    mpUseConfig(m).then(ok=>{ if(!MPX.on) return; if(!ok){ mpEnd(); mpMsg("The questions for this match could not be loaded here."); return; } mpToPlace(); }); return; }
+  if(m.from!==MPX.peer) return;
+  if(m.t==="ready"){ MPX.peerReady=true; if(MPX.ready) mpBegin(); else if(!MPX.started) mpMsg((MPX.peerTag||"The other player")+" is ready. Press Ready when your ships are placed."); return; }
+  if(m.t==="fire"){ if(!MPX.started||!S||!S.mp) return; mpSend(Object.assign({t:"result",n:m.n},mpIncoming(m.cell))); return; }
+  if(m.t==="result"){ if(m.lost) MPX.beat=true; const w=MPX.wait[m.n]; if(w) w(m); return; }
+  /* once the last ship is hit, the losing device leaves while this one is still showing the scene. That is a win, not a player leaving. */
+  if(m.t==="bye"){ if(MPX.beat) return; if(MPX.started&&S&&S.mp&&S.phase!=="end"){ say("The other player left the match."); finish(true); $("endLead").textContent="The other player left the match."; } else if(!MPX.started){ mpEnd(); mpStep("mpLobby"); mpMsg("The other player left. Start or join a new match."); } return; }
+}
+function mpOpen(code){ const d=$("mp"); mpStep("mpLobby"); mpMsg(""); try{ $("mpTag").value=localStorage.getItem("gsTag")||""; }catch(e){} if(code) $("mpCode").value=code;
+  if(!d.open){ if(d.showModal) d.showModal(); else d.setAttribute("open",""); } tellHost(d); (code?$("mpJoin"):$("mpTag")).focus(); }
+$("mpBtn").addEventListener("click",()=>mpOpen());
+$("mpHost").addEventListener("click",()=>mpHost());
+$("mpJoin").addEventListener("click",()=>mpJoin());
+$("mpCode").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); mpJoin(); } });
+$("mpRotate").addEventListener("click",()=>{ if(MPX.ready) return; const x=MPX.layout.ships[MPX.sel], c0=x.cells[0], m=mpPut(MPX.sel,Math.floor(c0/N),c0%N,!x.horiz); mpDraw(); mpMsg(m?"No room to turn the "+x.name+" there. Move it first.":"Turned the "+x.name+"."); $("mpRotate").focus(); });
+$("mpShuffle").addEventListener("click",()=>{ if(MPX.ready) return; MPX.layout=makeFleet(); mpDraw(); mpMsg("New layout."); $("mpShuffle").focus(); });
+$("mpReady").addEventListener("click",mpReadyNow);
+$("mpClose").addEventListener("click",()=>{ if(!MPX.started) mpEnd(); $("mp").close(); });
+$("mp").addEventListener("close",()=>{ if(!MPX.started) mpEnd(); });
+$("mpInvite").addEventListener("click",async()=>{ const text="Play me in Galilee Strike. Tap the link to join my match (code "+MPX.code+").", url=mpLink();
+  if(navigator.share){ try{ await navigator.share({title:"Galilee Strike",text,url}); mpMsg("Invite sent. Waiting for the other player."); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  location.href="sms:?&body="+encodeURIComponent(text+" "+url); mpMsg("If your messages did not open, use Copy the link."); });
+$("mpCopy").addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(mpLink()); mpMsg("Link copied. Paste it in a text or email."); }catch(e){ mpMsg("Copy this link: "+mpLink()); } });
+/* An invite link opens straight to the join box with the code filled in. */
+{ const jm=/[?&]join=([A-Za-z]{4})\b/.exec(location.search); if(jm) window.setTimeout(()=>{ try{ const sk=$("introSkip"); if(sk&&document.querySelector(".intro")) sk.click(); }catch(e){} window.setTimeout(()=>{ mpOpen(jm[1].toUpperCase()); mpMsg("You were invited to match "+jm[1].toUpperCase()+". Press Join."); },900); },400); }
+
+function start(){
+  audio(); keepAudible(true); gameSoundIn(); stopMusic(); ocean(true); $("resumeBtn").hidden=true;
+  const mp=MPX.on&&!!MPX.layout, mode=mp?"classic":MODE;
+  const deck=buildDeck(PLAN.pool,mp?1e9:mode==="stock"?STOCK_Q:PLAN.count,PLAN.mixed);
+  S={phase:"question",enemy:makeFleet(),me:makeFleet(),deck,total:deck.length,cur:null,asked:0,correct:0,missed:[],ai:[],focus:24,
+     mode,ammo:0,blast:0,eAmmo:0,streak:0,useBlast:false,turn:"me",score:0,missRun:0};
+  if(mp){ S.mp=true; S.me=MPX.layout; S.me.shots=new Array(N*N).fill(0); S.me.ships.forEach(x=>{ x.hits=0; x.sunk=false; });
+    S.enemy={map:new Array(N*N).fill(-1),ships:FLEET.map(f=>({name:f.name,len:f.len,cells:[],horiz:true,hits:0,sunk:false})),shots:new Array(N*N).fill(0)}; }
+  show("play"); buildBoards(); hud(); nextQuestion();
+}
+const modeName=m=>m==="stock"?"Stockpile, then battle":"Fire as you go";
+/* won is true when the enemy fleet is sunk and false when the player's fleet is sunk. It is null when the questions run out.
+   In stockpile mode, "out" is true when both sides ran out of missiles, and won is null for a draw. */
+function finish(won,out){
+  S.phase="end"; setTargeting(false,""); if(S.mp) setTimeout(mpEnd,2500);
+  const sunk=4-afloat(S.enemy), lostN=4-afloat(S.me), pct=S.asked?Math.round(100*S.correct/S.asked):0, noQ=won===null&&!out;
+  $("endEyebrow").textContent=out?"Out of missiles":noQ?"Out of questions":won?"Mission complete":"Mission over";
+  $("endH").textContent=out?(won===true?"You won the battle.":won===false?"The enemy won the battle.":"The battle is a draw."):noQ?"You answered all "+S.total+" questions.":won?"You sank the enemy fleet.":"Your fleet went down.";
+  $("endLead").textContent=out?"You sank "+sunk+" of 4 enemy ships and lost "+lostN+" of 4 of your own. Whoever sinks more ships wins.":
+    noQ?"You sank "+sunk+" of 4 enemy ships and kept "+afloat(S.me)+" of 4 of your own.":
+    won?"Every shot you fired was earned with a correct answer.":S.missed.length?"Review the questions below, then play again to earn more shots.":"Play again to earn more shots.";
+  $("endCorrect").textContent=S.correct+" of "+S.asked; $("endAsked").textContent=pct+"%"; $("endSunk").textContent=sunk; $("endLost").textContent=lostN;
+  if(sunk===4&&!S.fleetBonus){ S.fleetBonus=true; addScore(PTS.fleet); }
   const rank=showRank(pct);
+  const result=won===true?"won":won===false?"lost":"draw";
+  $("end").classList.remove("won","lost","draw"); $("end").classList.add(result);
+  $("endVerdict").textContent=result==="won"?"Victory":result==="lost"?"Defeat":noQ?"Cease fire":"Draw";
+  const old=bestScore(S.mode,S.score);
+  const bestText=old===null?"These are your first points in this mode ("+modeName(S.mode)+").":S.score>old?"New best. Your last best was "+old.toLocaleString()+".":"Your best in this mode is "+old.toLocaleString()+".";
+  $("endBest").textContent=bestText;
+  $("endPoints").textContent="Points: right answer "+PTS.right+", hit "+PTS.hit+", ship sunk "+PTS.ship+", whole fleet "+PTS.fleet+". A wrong answer costs "+PTS.wrong+", and a second miss in a row costs "+(PTS.wrong*2)+".";
+  /* the points count up, unless reduced motion is on */
+  const num=$("endScoreNum"), final=S.score; num.dataset.final=String(final);
+  if(RM.matches||!final) num.textContent=final.toLocaleString();
+  else{ const t0=performance.now(), dur=1300; const tick=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); num.textContent=Math.round(final*e).toLocaleString(); if(k<1&&num.dataset.final===String(final)) requestAnimationFrame(tick); else num.textContent=final.toLocaleString(); }; requestAnimationFrame(tick); }
   const ul=$("review"); ul.textContent="";
   S.missed.forEach(m=>ul.appendChild(reviewItem(m.q.q,m.q.ans,m.q.ref,m.q.note,m.typed)));
-  $("reviewH").hidden=ul.hidden=S.missed.length===0;
+  document.querySelector(".deb-review").hidden=S.missed.length===0;
   show("end"); $("endH").focus({preventScroll:true}); reveal($("endEyebrow"));
   if(won){ sfx.win(); fireworks(); } else if(won===false) sfx.lose(); else sfx.right();
-  say($("endH").textContent+" Final score "+pct+" percent. Your rank is "+rank+".");
+  say($("endH").textContent+" Final score "+pct+" percent, "+S.score.toLocaleString()+" points. Your rank is "+rank+".");
 }
 function menu(){ show("start"); }
-$("pop").addEventListener("close",()=>{ G3.run(false); ocean(false); keepAudible(false); introMusic(); if(S) S.phase="menu"; showMissedBtn(); document.body.style.minHeight=""; const b=document.querySelector("#startForm .btn"); if(b) b.focus({preventScroll:true}); });
+/* Closing the game window by accident (Close game, the Escape key, a phone's back gesture) pauses the game.
+   It can be picked up again with Resume game. */
+function resume(){
+  if(!S||!S.paused) return; const p=S.paused; S.paused=null; $("resumeBtn").hidden=true;
+  audio(); keepAudible(true); gameSoundIn(); stopMusic(); ocean(true); show("play");
+  if(p==="next"){ if(S.mode==="stock"&&S.asked>=S.total) battleNext("The battle goes on."); else nextQuestion(); } else S.phase=p;
+}
+$("resumeBtn").addEventListener("click",resume);
+$("pop").addEventListener("close",()=>{ G3.run(false); ocean(false); keepAudible(false); introMusic(); showMissedBtn();
+  if(S&&S.phase!=="end"&&S.phase!=="menu"){ S.paused=(S.phase==="question"||S.phase==="feedback"||S.phase==="fire")?S.phase:"next"; $("resumeBtn").hidden=false; }
+  else if(S&&S.phase==="end"){ S.paused=null; $("resumeBtn").hidden=true; }
+  if(S) S.phase="menu"; document.body.style.minHeight=""; const b=document.querySelector("#startForm .btn"); if(b) b.focus({preventScroll:true}); });
 if(window.ResizeObserver) new ResizeObserver(()=>{ const pop=$("pop"); document.body.style.minHeight=pop.open?(pop.offsetHeight+24)+"px":""; }).observe($("pop"));
 
 /* ---------- intro: each direction fades in and out slowly, then the title appears ---------- */
@@ -1294,7 +1772,7 @@ if(window.ResizeObserver) new ResizeObserver(()=>{ const pop=$("pop"); document.
   skipB.addEventListener("click",close);
   intro.addEventListener("keydown",e=>{ if(e.key==="Escape"||(e.key==="Enter"&&e.target===intro&&cta.classList.contains("on"))) close(); });
   $("replayBtn").addEventListener("click",()=>{ $("help").close(); if($("pop").open) $("pop").close(); open(); });
-  open();
+  open();   /* the opening plays on every load, reloads included. Skip intro is always there. */
 })();
 
 /* ---------- How to play window ---------- */
@@ -1314,15 +1792,19 @@ const pickedSubjects=()=>subjBoxes.filter(b=>b.checked).map(b=>b.value);
 const pickedTopics=()=>topicBoxes.filter(b=>b.checked).map(b=>b.value);
 const openGroups=new Set();
 function buildMenu(){
-  const keep=new Set(pickedTopics()), sb=pickedSubjects(), menu=$("topicMenu"); menu.textContent=""; topicBoxes=[]; groupBoxes=[];
+  const keep=new Set(pickedTopics()), whole=new Set(groupBoxes.filter(g=>g.boxes.length&&g.boxes.every(b=>b.checked)).map(g=>g.name)), sb=pickedSubjects(), menu=$("topicMenu");   /* a section that was fully checked stays fully checked when the other testament adds topics to it */ menu.textContent=""; topicBoxes=[]; groupBoxes=[];
   if(!sb.length){ menu.appendChild(el("p",{class:"ddempty",text:"Check Old Testament or New Testament first."})); return; }
+  /* While a subject's cards are still loading the list stays empty, then fills in one go. Topics already checked are remembered. */
+  if(buildMenu.held){ buildMenu.held.forEach(k=>keep.add(k)); }
+  if(sb.some(k=>SUBJECTS[k].state==="new"||SUBJECTS[k].state==="loading")){ buildMenu.held=keep; menu.appendChild(el("p",{class:"ddempty",text:"Loading the topics."})); return; }
+  buildMenu.held=null;
   GROUPS.forEach((g,gi)=>{
     const members=g.ids.map(id=>TOPICS.find(x=>x.key===id)).filter(x=>x&&sb.indexOf(x.subject)>-1); if(!members.length) return;
     const gb=el("input",{type:"checkbox",id:"tg_"+gi}), open=openGroups.has(g.name);
     const more=el("button",{type:"button",class:"ddmore","aria-expanded":String(open),"aria-controls":"tl_"+gi,"aria-label":"Show the topics in "+g.name,text:open?"\u2212":"+"});
     const list=el("div",{id:"tl_"+gi,class:"ddlist"}); list.hidden=!open;
     menu.appendChild(el("div",{class:"ddrow"},[el("label",{class:"ddgroup",for:"tg_"+gi},[gb,g.name]),more])); menu.appendChild(list);
-    const boxes=members.map(x=>{ const b=el("input",{type:"checkbox",id:"tp_"+x.key,value:x.key}); b.checked=keep.has(x.key);
+    const boxes=members.map(x=>{ const b=el("input",{type:"checkbox",id:"tp_"+x.key,value:x.key}); b.checked=keep.has(x.key)||whole.has(g.name);
       list.appendChild(el("label",{for:"tp_"+x.key},[b,el("span",{text:x.name}),el("span",{class:"tag",text:SUBJECTS[x.subject].name})])); topicBoxes.push(b); return b; });
     gb.addEventListener("change",()=>{ boxes.forEach(b=>b.checked=gb.checked); });
     more.addEventListener("click",()=>{ const o=list.hidden; list.hidden=!o; more.setAttribute("aria-expanded",String(o)); more.textContent=o?"\u2212":"+"; if(o) openGroups.add(g.name); else openGroups.delete(g.name); });
@@ -1332,7 +1814,7 @@ function buildMenu(){
 function openTopics(on){ $("topicMenu").hidden=!on; $("topicBtn").setAttribute("aria-expanded",String(on)); if(on){ const f=$("topicMenu").querySelector("input"); if(f) f.focus(); } }
 function refreshPick(ask){
   groupBoxes.forEach(g=>{ const all=g.boxes.every(b=>b.checked), some=g.boxes.some(b=>b.checked); g.gb.checked=all; g.gb.indeterminate=some&&!all; });
-  const sb=pickedSubjects(), tp=pickedTopics(), lv=$("levelSel").value, cnt=+$("countSel").value, b=$("topicBtn");
+  const stock=$("modeSel").value==="stock", sb=pickedSubjects(), tp=pickedTopics(), lv=$("levelSel").value, cnt=+$("countSel").value, b=$("topicBtn");
   const pool=lv?tp.flatMap(k=>TOPICS.find(x=>x.key===k).sets[lv]):[], n=pool.length, most=n?buildDeck(pool,1e9,false).length:0;
   const whole=groupBoxes.filter(g=>g.boxes.every(x=>x.checked)), partial=groupBoxes.some(g=>g.boxes.some(x=>x.checked)&&!g.boxes.every(x=>x.checked));
   b.textContent=!tp.length?"Topic":tp.length===1?TOPICS.find(x=>x.key===tp[0]).name:(!partial&&whole.length===1)?whole[0].name:(!partial&&whole.length>1)?whole.length+" sections":tp.length+" topics";
@@ -1340,8 +1822,9 @@ function refreshPick(ask){
   const loading=sb.some(k=>SUBJECTS[k].state==="loading"), missing=sb.some(k=>SUBJECTS[k].state==="missing");
   $("pickNote").textContent=loading?"Loading the questions.":
     missing?"The questions could not be loaded. Keep bible-card-bank.js in the same folder as the game.":
-    (tp.length&&lv&&!n)?"The topics you checked have no "+LEVELNAME[lv]+" questions."+(lv==="expert"?" Expert questions are in the Old Testament topics.":""):
+    (tp.length&&lv&&!n)?"The topics you checked have no "+LEVELNAME[lv]+" questions.":
     ask===true&&!(sb.length&&tp.length&&lv&&cnt)?(!sb.length?"Check Old Testament or New Testament to start.":!tp.length?"Choose a topic to start.":!lv?"Choose a level to start.":"Choose how many questions to start."):
+    stock&&tp.length&&lv?(most<STOCK_Q?"Stockpile uses "+most+" questions with these topics, then the battle.":"Stockpile uses "+STOCK_Q+" questions, then the battle."):
     (tp.length&&lv&&cnt&&most<cnt)?"These topics have fewer than "+cnt+" questions at this level, so the game will be shorter.":"";
 }
 subjBoxes.forEach(box=>box.addEventListener("change",()=>{
@@ -1353,6 +1836,9 @@ $("topicBtn").addEventListener("click",()=>openTopics($("topicMenu").hidden));
 $("topicMenu").addEventListener("change",refreshPick);
 $("levelSel").addEventListener("change",refreshPick);
 $("countSel").addEventListener("change",refreshPick);
+/* Stockpile always uses the same number of questions, so the Questions menu is locked while it is chosen. */
+let ownCount="";
+$("modeSel").addEventListener("change",()=>{ const c=$("countSel"), stock=$("modeSel").value==="stock"; if(stock){ if(!c.disabled) ownCount=c.value; c.value=String(STOCK_Q); } else if(c.disabled) c.value=ownCount; c.disabled=stock; refreshPick(); });
 $("topicDD").addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("topicMenu").hidden){ openTopics(false); $("topicBtn").focus(); } });
 $("topicDD").addEventListener("focusout",e=>{ if(e.relatedTarget&&!$("topicDD").contains(e.relatedTarget)) openTopics(false); });
 document.addEventListener("click",e=>{ if(!$("topicDD").contains(e.target)) openTopics(false); });
@@ -1367,7 +1853,8 @@ $("startForm").addEventListener("submit",e=>{ e.preventDefault(); const sb=picke
   const pool=tp.flatMap(k=>TOPICS.find(x=>x.key===k).sets[lv]);
   if(!pool.length) return;
   PLAN={pool,count:cnt,mixed:lv==="mixed",level:lv};
-  start(); });
+  MODE=$("modeSel").value==="stock"?"stock":"classic";
+  mpEnd(); start(); });
 /* ---------- missed questions window ---------- */
 function showMissedBtn(){ const n=missedList().length, b=$("missedBtn"); b.hidden=!n; b.textContent="Missed questions ("+n+")"; }
 $("missedBtn").addEventListener("click",()=>{ const ul=$("missedList"); ul.textContent=""; missedList().forEach(x=>ul.appendChild(reviewItem(x.q,x.a,x.ref,x.note)));
@@ -1375,11 +1862,12 @@ $("missedBtn").addEventListener("click",()=>{ const ul=$("missedList"); ul.textC
 $("missedClose").addEventListener("click",()=>$("missed").close());
 $("missedClear").addEventListener("click",()=>{ try{ localStorage.removeItem(MISSKEY); }catch(e){} $("missed").close(); showMissedBtn(); $("startForm").querySelector(".btn").focus(); });
 showMissedBtn();
-$("againBtn").addEventListener("click",start);
+$("againBtn").addEventListener("click",()=>{ mpEnd(); start(); });
 $("menuBtn").addEventListener("click",menu);
 $("quitBtn").addEventListener("click",menu);
 $("soundBtn").addEventListener("click",()=>{ setSound(!soundOn); if(soundOn) sfx.right(); });
 $("soundBtn2").addEventListener("click",()=>setSound(!soundOn));
+$("cineBtn").addEventListener("click",()=>setCine(!cineOn)); setCine(cineOn);
 $("enemySea").addEventListener("click",e=>{ const b=e.target.closest("button.cell"); if(!b) return; const i=+b.dataset.i; moveFocus(i,false); fireAt(i); });
 $("enemySea").addEventListener("keydown",e=>{
   const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:N,ArrowUp:-N}[e.key];
